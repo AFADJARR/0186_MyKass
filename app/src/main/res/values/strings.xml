@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">MyKass</string>
+    <string name="app_tagline">Kas kelas jadi transparan</string>
+
+    <string name="aksi_tambah">Tambah</string>
+    <string name="aksi_ubah">Ubah</string>
+    <string name="aksi_hapus">Hapus</string>
+    <string name="aksi_simpan">Simpan</string>
+
 </resources>
