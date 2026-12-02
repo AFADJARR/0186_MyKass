@@ -12,4 +12,10 @@
 
     <string name="peran_bendahara">Bendahara</string>
     <string name="peran_anggota">Anggota</string>
+
+    <string name="nav_beranda">Beranda</string>
+    <string name="nav_iuran">Iuran</string>
+    <string name="nav_pembayaran">Pembayaran</string>
+    <string name="nav_pengeluaran">Pengeluaran</string>
+    <string name="nav_lainnya">Lainnya</string>
 </resources>
