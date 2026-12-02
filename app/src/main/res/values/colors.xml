@@ -8,4 +8,7 @@
     <color name="background">#F6FAF7</color>
     <color name="surface">#FFFFFF</color>
     <color name="error">#BA1A1A</color>
+
+    <color name="pemasukan">#1B7F5C</color>
+    <color name="pengeluaran">#C62828</color>
 </resources>
