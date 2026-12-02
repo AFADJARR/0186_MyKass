@@ -10,4 +10,6 @@
     <string name="aksi_cari">Cari</string>
     <string name="aksi_keluar">Keluar</string>
 
+    <string name="peran_bendahara">Bendahara</string>
+    <string name="peran_anggota">Anggota</string>
 </resources>
