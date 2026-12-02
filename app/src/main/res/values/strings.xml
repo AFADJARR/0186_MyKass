@@ -6,5 +6,8 @@
     <string name="aksi_ubah">Ubah</string>
     <string name="aksi_hapus">Hapus</string>
     <string name="aksi_simpan">Simpan</string>
+    <string name="aksi_batal">Batal</string>
+    <string name="aksi_cari">Cari</string>
+    <string name="aksi_keluar">Keluar</string>
 
 </resources>
