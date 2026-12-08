@@ -15,3 +15,14 @@ data class Pembayaran(
     @SerialName("nama_iuran") val namaIuran: String = "",
     val nominal: Int = 0
 )
+
+@Serializable
+data class CatatTunaiRequest(
+    @SerialName("id_users") val idUsers: Int,
+    @SerialName("id_iuran") val idIuran: Int
+)
+
+@Serializable
+data class VerifikasiRequest(
+    val diterima: Boolean
+)
