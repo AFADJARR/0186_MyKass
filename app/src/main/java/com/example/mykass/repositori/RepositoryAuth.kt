@@ -12,23 +12,26 @@ interface RepositoryAuth {
 
 class DummyRepositoryAuth : RepositoryAuth {
 
-    private val bendahara = User(1, "Bendahara Kelas", "bendahara@mykass.com", "Bendahara")
-    private val anggota = User(2, "Anggota Kelas", "anggota@mykass.com", "Anggota")
+    private data class Akun(val user: User, val password: String)
+    private val daftarAkun = mutableListOf(
+        Akun(User(1, "Bendahara Kelas", "bendahara@mykass.com", "Bendahara"), "bendahara123")
+    )
+    private var idBerikut = 2
 
     override suspend fun login(email: String, password: String): AuthResponse {
         delay(500)
-        return when {
-            email == bendahara.email && password == "bendahara123" ->
-                AuthResponse("token-dummy", "refresh-dummy", bendahara)
-            email == anggota.email && password == "anggota123" ->
-                AuthResponse("token-dummy", "refresh-dummy", anggota)
-            else -> throw Exception("Email atau kata sandi salah")
-        }
+        val akun = daftarAkun.firstOrNull { it.user.email == email && it.password == password }
+            ?: throw Exception("Email atau kata sandi salah")
+        return AuthResponse("token-dummy", "refresh-dummy", akun.user)
     }
 
     override suspend fun register(nama: String, email: String, password: String): AuthResponse {
         delay(500)
-        val baru = User(idUsers = 3, nama = nama, email = email, peran = "Anggota")
+        if (daftarAkun.any { it.user.email == email }) {
+            throw Exception("Email sudah terdaftar")
+        }
+        val baru = User(idBerikut++, nama, email, "Anggota")
+        daftarAkun.add(Akun(baru, password))
         return AuthResponse("token-dummy", "refresh-dummy", baru)
     }
 
