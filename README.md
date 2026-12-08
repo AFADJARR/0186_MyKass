@@ -124,23 +124,21 @@ Keterangan: ⏳ Belum dikerjakan · ✅ Selesai
 
 Keterangan: ⏳ Belum dikerjakan · ✅ Selesai
 
+Use case mengikuti Use Case Diagram pada SRS (Lampiran A.2). Terdapat 11 use case unik dan 11 Activity Diagram (Lampiran A.3), satu diagram untuk setiap use case.
+
 | Kode | Use Case | Aktor | Status |
 |---|---|---|---|
-| UC-01 | Login | Bendahara, Anggota | ⏳ |
-| UC-02 | Register | Anggota | ⏳ |
-| UC-03 | Validasi Data | Bendahara, Anggota | ⏳ |
-| UC-04 | Lihat Beranda dan Saldo Kas | Bendahara, Anggota | ⏳ |
-| UC-05 | Lihat Tagihan | Anggota | ⏳ |
-| UC-06 | Bayar Iuran | Anggota | ⏳ |
-| UC-07 | Unggah Bukti Transfer | Anggota | ⏳ |
-| UC-08 | Lihat Pengeluaran | Anggota | ⏳ |
-| UC-09 | Kelola Anggota | Bendahara | ⏳ |
-| UC-10 | Kelola Iuran | Bendahara | ⏳ |
-| UC-11 | Kelola Pembayaran | Bendahara | ⏳ |
-| UC-12 | Verifikasi Bukti Bayar | Bendahara | ⏳ |
-| UC-13 | Catat Bayar Tunai | Bendahara | ⏳ |
-| UC-14 | Kelola Pengeluaran | Bendahara | ⏳ |
-| UC-15 | Kelola Kategori Pengeluaran | Bendahara | ⏳ |
+| UC-01 | Autentikasi (Login dan Logout) | Bendahara, Anggota | ⏳ |
+| UC-02 | Register Akun Anggota | Anggota | ⏳ |
+| UC-03 | Lihat Beranda dan Saldo Kas | Bendahara, Anggota | ⏳ |
+| UC-04 | Lihat Tagihan | Anggota | ⏳ |
+| UC-05 | Bayar Iuran dan Unggah Bukti Pembayaran | Anggota | ⏳ |
+| UC-06 | Lihat Pengeluaran | Anggota | ⏳ |
+| UC-07 | Kelola Anggota | Bendahara | ⏳ |
+| UC-08 | Kelola Iuran | Bendahara | ⏳ |
+| UC-09 | Kelola Pembayaran (termasuk Catat Bayar Tunai dan Verifikasi Bukti Bayar) | Bendahara | ⏳ |
+| UC-10 | Kelola Pengeluaran | Bendahara | ⏳ |
+| UC-11 | Kelola Kategori Pengeluaran | Bendahara | ⏳ |
 
 ## 9. Matriks CRUDS
 
@@ -216,7 +214,7 @@ Kewajiban pedoman: minimal satu progress per minggu, disertai commit.
 
 **Minggu 2 (23 November 2026 – 29 November 2026)**
 
-- Penyusunan SRS (-): Penyusunan SRS Bab 1 sampai Bab 6, Glossary, dan Analysis Models.
+- Penyusunan SRS (-): Penyusunan SRS Bab 1 sampai Bab 6 dan Lampiran A (Glossary, Use Case Diagram, Activity Diagram, ERD, dan Kamus Data).
 - Diagram Perancangan (-): Use Case Diagram, Activity Diagram 3 swimlane (Pengguna, Backend, Database), ERD, dan Kamus Data.
 
 **Minggu 3 (30 November 2026 – 6 Desember 2026)**
@@ -225,6 +223,7 @@ Kewajiban pedoman: minimal satu progress per minggu, disertai commit.
 - Resource Tema (-): Penambahan strings.xml, dimens.xml, dan warna tema Material 3.
 - Dependensi (-): Penambahan Navigation Compose, ViewModel Compose, dan Material Icons lewat version catalog.
 - Dokumentasi Perancangan (-): Penambahan README, SRS, dan diagram perancangan.
+- Revisi SRS (-): Penyesuaian Use Case Diagram (11 use case) dengan Activity Diagram (11 diagram), perbaikan daftar isi otomatis, nomor halaman, dan footer.
 
 ## 14. Rencana Pengerjaan
 
