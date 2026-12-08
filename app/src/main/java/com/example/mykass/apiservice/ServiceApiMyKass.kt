@@ -99,4 +99,43 @@ interface ServiceApiMyKass {
 
     @DELETE("pembayaran/{id}")
     suspend fun hapusPembayaran(@Path("id") id: Int): Response<Unit>
+
+    // Kategori pengeluaran
+    @GET("kategori")
+    suspend fun getKategori(@Query("search") search: String? = null): List<KategoriPengeluaran>
+
+    @POST("kategori")
+    suspend fun tambahKategori(@Body kategori: KategoriPengeluaran): KategoriPengeluaran
+
+    @PUT("kategori/{id}")
+    suspend fun ubahKategori(
+        @Path("id") id: Int,
+        @Body kategori: KategoriPengeluaran
+    ): KategoriPengeluaran
+
+    @DELETE("kategori/{id}")
+    suspend fun hapusKategori(@Path("id") id: Int): Response<Unit>
+
+    // Pengeluaran
+    @GET("pengeluaran")
+    suspend fun getPengeluaran(@Query("search") search: String? = null): List<Pengeluaran>
+
+    @GET("pengeluaran/{id}")
+    suspend fun getPengeluaranById(@Path("id") id: Int): Pengeluaran
+
+    @POST("pengeluaran")
+    suspend fun tambahPengeluaran(@Body pengeluaran: Pengeluaran): Pengeluaran
+
+    @PUT("pengeluaran/{id}")
+    suspend fun ubahPengeluaran(
+        @Path("id") id: Int,
+        @Body pengeluaran: Pengeluaran
+    ): Pengeluaran
+
+    @DELETE("pengeluaran/{id}")
+    suspend fun hapusPengeluaran(@Path("id") id: Int): Response<Unit>
+
+    // Beranda
+    @GET("ringkasan")
+    suspend fun getRingkasan(): Ringkasan
 }
