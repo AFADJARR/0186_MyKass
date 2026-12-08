@@ -1,17 +1,26 @@
 package com.mykass.app.apiservice
 
 import com.mykass.app.modeldata.AuthResponse
-
+import com.mykass.app.modeldata.CatatTunaiRequest
+import com.mykass.app.modeldata.Iuran
+import com.mykass.app.modeldata.KategoriPengeluaran
 import com.mykass.app.modeldata.LoginRequest
+import com.mykass.app.modeldata.Pembayaran
+import com.mykass.app.modeldata.Pengeluaran
 import com.mykass.app.modeldata.RefreshRequest
 import com.mykass.app.modeldata.RegisterRequest
+import com.mykass.app.modeldata.Ringkasan
 import com.mykass.app.modeldata.User
+import com.mykass.app.modeldata.VerifikasiRequest
+import okhttp3.MultipartBody
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.Multipart
 import retrofit2.http.PUT
 import retrofit2.http.POST
+import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -45,4 +54,49 @@ interface ServiceApiMyKass {
 
     @DELETE("users/{id}")
     suspend fun hapusAnggota(@Path("id") id: Int): Response<Unit>
+
+    // Iuran
+    @GET("iuran")
+    suspend fun getIuran(@Query("search") search: String? = null): List<Iuran>
+
+    @GET("iuran/{id}")
+    suspend fun getIuranById(@Path("id") id: Int): Iuran
+
+    @POST("iuran")
+    suspend fun tambahIuran(@Body iuran: Iuran): Iuran
+
+    @PUT("iuran/{id}")
+    suspend fun ubahIuran(@Path("id") id: Int, @Body iuran: Iuran): Iuran
+
+    @DELETE("iuran/{id}")
+    suspend fun hapusIuran(@Path("id") id: Int): Response<Unit>
+
+    // Pembayaran
+    @GET("pembayaran")
+    suspend fun getPembayaran(
+        @Query("search") search: String? = null,
+        @Query("status") status: String? = null
+    ): List<Pembayaran>
+
+    @GET("pembayaran/{id}")
+    suspend fun getPembayaranById(@Path("id") id: Int): Pembayaran
+
+    @POST("pembayaran")
+    suspend fun catatTunai(@Body request: CatatTunaiRequest): Pembayaran
+
+    @Multipart
+    @PUT("pembayaran/{id}")
+    suspend fun unggahBukti(
+        @Path("id") id: Int,
+        @Part bukti: MultipartBody.Part
+    ): Pembayaran
+
+    @PUT("pembayaran/{id}/verifikasi")
+    suspend fun verifikasi(
+        @Path("id") id: Int,
+        @Body request: VerifikasiRequest
+    ): Pembayaran
+
+    @DELETE("pembayaran/{id}")
+    suspend fun hapusPembayaran(@Path("id") id: Int): Response<Unit>
 }
