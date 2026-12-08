@@ -94,8 +94,8 @@ Alur status pembayaran: belum → menunggu → lunas. Jika bukti ditolak, status
 |---|---|
 | UI | Jetpack Compose, Material 3 |
 | Navigasi | Navigation Compose (satu Activity dengan NavHost) |
-| State management | MVVM (ViewModel + Repository) |
-| REST client dan JSON | Retrofit + OkHttp + Gson (rencana) |
+| State management | MVVM (ViewModel + Repository), dependency manual lewat ContainerApp dan PenyediaViewModel |
+| REST client dan JSON | Retrofit + OkHttp + kotlinx.serialization (converter Retrofit) |
 | Penyimpanan token | DataStore (rencana) |
 | Backend | Node.js + Express (folder `backend/`) |
 | Database | MySQL (dijalankan lewat Laragon) |
@@ -176,23 +176,30 @@ Aturan saldo kas: **saldo = total nominal pembayaran berstatus lunas dikurangi t
 
 ## 11. Struktur Proyek
 
-Rencana struktur folder (MVVM):
+Rencana struktur folder (MVVM, mengikuti pola praktikum):
 
 ```
 mykass/
 ├── android/
 │   └── app/src/main/java/com/mykass/app/
-│       ├── data/
-│       │   ├── model/          # Data class request dan response
-│       │   ├── remote/         # Retrofit, ApiService, interceptor token
-│       │   ├── local/          # DataStore token dan file lokal
-│       │   └── repository/     # Repository per fitur
-│       ├── navigation/         # NavHost dan daftar rute
-│       ├── ui/
-│       │   ├── theme/          # Warna, tipografi, tema
-│       │   ├── components/     # Komponen Compose reusable
-│       │   └── screen/         # auth, beranda, anggota, iuran, pembayaran, kategori, pengeluaran
-│       └── viewmodel/          # ViewModel per fitur
+│       ├── apiservice/         # Interface Retrofit (ServiceApiMyKass)
+│       ├── modeldata/          # Data class: User, Iuran, Pembayaran, Kategori, Pengeluaran, request/response
+│       ├── repositori/         # ContainerApp dan repository per fitur
+│       ├── uiicontroller/
+│       │   ├── route/          # Destinasi rute per layar
+│       │   └── PetaNavigasi.kt # NavHost dan menu per peran
+│       ├── view/               # Layar Compose per fitur
+│       │   ├── auth/           # Login, Register
+│       │   ├── beranda/
+│       │   ├── anggota/
+│       │   ├── iuran/
+│       │   ├── pembayaran/
+│       │   ├── kategori/
+│       │   ├── pengeluaran/
+│       │   └── komponen/       # Komponen Compose reusable
+│       ├── viewmodel/          # ViewModel per fitur dan PenyediaViewModel
+│       ├── ui/theme/           # Color, Theme, Type
+│       └── MainActivity.kt
 ├── backend/                    # Node.js + Express + MySQL
 ├── docs/
 │   ├── MyKass_SRS_0186.pdf
