@@ -1,0 +1,13 @@
+package com.mykass.app.modeldata
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class Iuran(
+    @SerialName("id_iuran") val idIuran: Int = 0,
+    val nama: String = "",
+    val nominal: Int = 0,
+    @SerialName("jatuh_tempo") val jatuhTempo: String = "",
+    @SerialName("created_by") val createdBy: Int = 0
+)
