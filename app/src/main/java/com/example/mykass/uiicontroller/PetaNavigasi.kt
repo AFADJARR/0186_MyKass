@@ -13,6 +13,10 @@ import com.example.mykass.penyimpanan.TokenStorage
 import com.example.mykass.uiicontroller.route.DestinasiBeranda
 import com.example.mykass.uiicontroller.route.DestinasiLogin
 import com.example.mykass.uiicontroller.route.DestinasiRegister
+import com.example.mykass.view.auth.LoginScreen
+import com.example.mykass.view.auth.RegisterScreen
+import com.example.mykass.view.beranda.BerandaScreen
+
 @Composable
 fun PetaNavigasi(
     tokenStorage: TokenStorage,
@@ -30,6 +34,35 @@ fun PetaNavigasi(
                     popUpTo(0) { inclusive = true }
                 }
             }
+        }
+    }
+
+    NavHost(
+        navController = navController,
+        startDestination = if (penggunaAwal != null) DestinasiBeranda.route else DestinasiLogin.route
+    ) {
+        composable(DestinasiLogin.route) {
+            LoginScreen(
+                onBerhasil = {
+                    navController.navigate(DestinasiBeranda.route) {
+                        popUpTo(DestinasiLogin.route) { inclusive = true }
+                    }
+                },
+                onKeRegister = { navController.navigate(DestinasiRegister.route) }
+            )
+        }
+        composable(DestinasiRegister.route) {
+            RegisterScreen(
+                onBerhasil = {
+                    navController.navigate(DestinasiBeranda.route) {
+                        popUpTo(DestinasiLogin.route) { inclusive = true }
+                    }
+                },
+                onKeLogin = { navController.popBackStack() }
+            )
+        }
+        composable(DestinasiBeranda.route) {
+            BerandaScreen(pengguna = pengguna)
         }
     }
 }
