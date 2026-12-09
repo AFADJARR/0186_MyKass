@@ -33,4 +33,34 @@ class TokenStorage(private val context: Context) {
             peran = this[Kunci.PERAN] ?: "Anggota"
         )
     }
+
+    val pengguna: Flow<User?> = context.dataStoreSesi.data.map { it.keUser() }
+
+    suspend fun ambilAccessToken(): String? = context.dataStoreSesi.data.first()[Kunci.ACCESS]
+
+    suspend fun ambilRefreshToken(): String? = context.dataStoreSesi.data.first()[Kunci.REFRESH]
+
+    suspend fun ambilPengguna(): User? = context.dataStoreSesi.data.first().keUser()
+
+    suspend fun simpanSesi(accessToken: String, refreshToken: String, user: User) {
+        context.dataStoreSesi.edit {
+            it[Kunci.ACCESS] = accessToken
+            it[Kunci.REFRESH] = refreshToken
+            it[Kunci.ID] = user.idUsers
+            it[Kunci.NAMA] = user.nama
+            it[Kunci.EMAIL] = user.email
+            it[Kunci.PERAN] = user.peran
+        }
+    }
+
+    suspend fun simpanToken(accessToken: String, refreshToken: String) {
+        context.dataStoreSesi.edit {
+            it[Kunci.ACCESS] = accessToken
+            it[Kunci.REFRESH] = refreshToken
+        }
+    }
+
+    suspend fun hapusSesi() {
+        context.dataStoreSesi.edit { it.clear() }
+    }
 }
