@@ -16,6 +16,6 @@ object PenyediaViewModel {
     val Factory = viewModelFactory {
         initializer { LoginViewModel(aplikasiMyKass().container.repositoryAuth) }
         initializer { RegisterViewModel(aplikasiMyKass().container.repositoryAuth) }
-        initializer { BerandaViewModel(aplikasiMyKass().container.repositoryAuth) }
+        initializer { BerandaViewModel(aplikasiMyKass().container.repositoryAuth,aplikasiMyKass().container.repositoryRingkasan)}
     }
 }
