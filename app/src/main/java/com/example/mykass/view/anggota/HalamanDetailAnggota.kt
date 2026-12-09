@@ -38,6 +38,8 @@ import com.example.mykass.modeldata.Pembayaran
 import com.example.mykass.uiicontroller.route.DestinasiDetailAnggota
 import com.example.mykass.view.komponen.AppBarMyKass
 import com.example.mykass.view.komponen.DialogKonfirmasiHapus
+import com.example.mykass.view.komponen.formatRupiah
+import com.example.mykass.view.komponen.labelStatus
 import com.example.mykass.viewmodel.PenyediaViewModel
 import com.example.mykass.viewmodel.anggota.DetailAnggotaViewModel
 
@@ -51,7 +53,6 @@ fun DetailAnggotaScreen(
     val state = viewModel.uiState
     val snackbar = remember { SnackbarHostState() }
     var tampilDialogHapus by remember { mutableStateOf(false) }
-
     LaunchedEffect(Unit) { viewModel.muat() }
     LaunchedEffect(viewModel.pesan) {
         viewModel.pesan?.let {
@@ -151,5 +152,30 @@ fun DetailAnggotaScreen(
             },
             onBatal = { tampilDialogHapus = false }
         )
+    }
+}
+
+@Composable
+private fun BarisTagihan(tagihan: Pembayaran) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = tagihan.namaIuran, style = MaterialTheme.typography.titleSmall)
+                Text(
+                    text = formatRupiah(tagihan.nominal.toLong()),
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+            Text(
+                text = labelStatus(tagihan.status),
+                style = MaterialTheme.typography.labelLarge
+            )
+        }
     }
 }
