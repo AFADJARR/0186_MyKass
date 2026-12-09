@@ -1,9 +1,16 @@
 package com.example.mykass.view.anggota
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.mykass.uiicontroller.route.DestinasiEditAnggota
+import com.example.mykass.view.komponen.AppBarMyKass
 import com.example.mykass.viewmodel.PenyediaViewModel
 import com.example.mykass.viewmodel.anggota.EditAnggotaViewModel
 
@@ -13,5 +20,31 @@ fun EditAnggotaScreen(
     modifier: Modifier = Modifier,
     viewModel: EditAnggotaViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
+    val state = viewModel.uiState
 
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        topBar = { AppBarMyKass(DestinasiEditAnggota.judul, onKembali) }
+    ) { innerPadding ->
+        if (state.sedangMemuat) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+                contentAlignment = Alignment.Center
+            ) { CircularProgressIndicator() }
+        } else {
+            FormAnggota(
+                nama = state.nama,
+                onNamaChange = viewModel::ubahNama,
+                email = state.email,
+                onEmailChange = viewModel::ubahEmail,
+                pesanError = state.pesanError,
+                sedangMenyimpan = state.sedangMenyimpan,
+                teksTombol = "Simpan perubahan",
+                onSimpan = { viewModel.simpan(onBerhasil = onKembali) },
+                modifier = Modifier.padding(innerPadding)
+            )
+        }
+    }
 }
