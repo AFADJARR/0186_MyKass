@@ -1,4 +1,4 @@
-package com.mykass.app
+package com.example.mykass
 
 import android.app.Application
 import com.example.mykass.repositori.ContainerApp
