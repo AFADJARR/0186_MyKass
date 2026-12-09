@@ -1,7 +1,7 @@
-package com.mykass.app.repositori
+package com.example.mykass.repositori
 
-import com.mykass.app.modeldata.KategoriPengeluaran
-import kotlinx.coroutines.delay
+import com.example.mykass.apiservice.ServiceApiMyKass
+import com.example.mykass.modeldata.KategoriPengeluaran
 
 interface RepositoryKategori {
     suspend fun getKategori(search: String? = null): List<KategoriPengeluaran>
@@ -10,35 +10,17 @@ interface RepositoryKategori {
     suspend fun hapusKategori(id: Int)
 }
 
-class DummyRepositoryKategori : RepositoryKategori {
+class JaringanRepositoryKategori(private val service: ServiceApiMyKass) : RepositoryKategori {
 
-    private val data = mutableListOf<KategoriPengeluaran>()
-    private var idBerikut = 1
+    override suspend fun getKategori(search: String?): List<KategoriPengeluaran> =
+        panggilApi { service.getKategori(search?.takeIf { it.isNotBlank() }) }
 
-    override suspend fun getKategori(search: String?): List<KategoriPengeluaran> {
-        delay(300)
-        return if (search.isNullOrBlank()) data.toList()
-        else data.filter { it.nama.contains(search, ignoreCase = true) }
-    }
+    override suspend fun tambahKategori(kategori: KategoriPengeluaran): KategoriPengeluaran =
+        panggilApi { service.tambahKategori(kategori) }
 
-    override suspend fun tambahKategori(kategori: KategoriPengeluaran): KategoriPengeluaran {
-        delay(300)
-        val baru = kategori.copy(idKategori = idBerikut++)
-        data.add(baru)
-        return baru
-    }
+    override suspend fun ubahKategori(id: Int, kategori: KategoriPengeluaran): KategoriPengeluaran =
+        panggilApi { service.ubahKategori(id, kategori) }
 
-    override suspend fun ubahKategori(id: Int, kategori: KategoriPengeluaran): KategoriPengeluaran {
-        delay(300)
-        val index = data.indexOfFirst { it.idKategori == id }
-        if (index == -1) throw Exception("Kategori tidak ditemukan")
-        val baru = kategori.copy(idKategori = id)
-        data[index] = baru
-        return baru
-    }
-
-    override suspend fun hapusKategori(id: Int) {
-        delay(300)
-        data.removeAll { it.idKategori == id }
-    }
+    override suspend fun hapusKategori(id: Int) =
+        panggilHapus { service.hapusKategori(id) }
 }

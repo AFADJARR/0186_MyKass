@@ -1,25 +1,24 @@
-package com.mykass.app.apiservice
+package com.example.mykass.apiservice
 
-import com.mykass.app.modeldata.AuthResponse
-import com.mykass.app.modeldata.CatatTunaiRequest
-import com.mykass.app.modeldata.Iuran
-import com.mykass.app.modeldata.KategoriPengeluaran
-import com.mykass.app.modeldata.LoginRequest
-import com.mykass.app.modeldata.Pembayaran
-import com.mykass.app.modeldata.Pengeluaran
-import com.mykass.app.modeldata.RefreshRequest
-import com.mykass.app.modeldata.RegisterRequest
-import com.mykass.app.modeldata.Ringkasan
-import com.mykass.app.modeldata.User
-import com.mykass.app.modeldata.VerifikasiRequest
+import com.example.mykass.modeldata.AuthResponse
+import com.example.mykass.modeldata.Iuran
+import com.example.mykass.modeldata.KategoriPengeluaran
+import com.example.mykass.modeldata.LoginRequest
+import com.example.mykass.modeldata.Pembayaran
+import com.example.mykass.modeldata.Pengeluaran
+import com.example.mykass.modeldata.RefreshRequest
+import com.example.mykass.modeldata.RegisterRequest
+import com.example.mykass.modeldata.Ringkasan
+import com.example.mykass.modeldata.User
+import com.example.mykass.modeldata.VerifikasiRequest
 import okhttp3.MultipartBody
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Multipart
-import retrofit2.http.PUT
 import retrofit2.http.POST
+import retrofit2.http.PUT
 import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
@@ -45,9 +44,6 @@ interface ServiceApiMyKass {
 
     @GET("users/{id}")
     suspend fun getAnggotaById(@Path("id") id: Int): User
-
-    @POST("users")
-    suspend fun tambahAnggota(@Body request: RegisterRequest): User
 
     @PUT("users/{id}")
     suspend fun ubahAnggota(@Path("id") id: Int, @Body user: User): User
@@ -75,23 +71,25 @@ interface ServiceApiMyKass {
     @GET("pembayaran")
     suspend fun getPembayaran(
         @Query("search") search: String? = null,
-        @Query("status") status: String? = null
+        @Query("status") status: String? = null,
+        @Query("id_iuran") idIuran: Int? = null,
+        @Query("id_users") idUsers: Int? = null
     ): List<Pembayaran>
 
     @GET("pembayaran/{id}")
     suspend fun getPembayaranById(@Path("id") id: Int): Pembayaran
 
-    @POST("pembayaran")
-    suspend fun catatTunai(@Body request: CatatTunaiRequest): Pembayaran
+    @POST("pembayaran/{id}/tunai")
+    suspend fun catatTunai(@Path("id") id: Int): Pembayaran
 
     @Multipart
-    @PUT("pembayaran/{id}")
+    @POST("pembayaran/{id}/bukti")
     suspend fun unggahBukti(
         @Path("id") id: Int,
         @Part bukti: MultipartBody.Part
     ): Pembayaran
 
-    @PUT("pembayaran/{id}/verifikasi")
+    @POST("pembayaran/{id}/verifikasi")
     suspend fun verifikasi(
         @Path("id") id: Int,
         @Body request: VerifikasiRequest

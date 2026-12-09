@@ -1,8 +1,11 @@
-package com.mykass.app.repositori
+package com.example.mykass.repositori
 
-import com.mykass.app.modeldata.AuthResponse
-import com.mykass.app.modeldata.User
-import kotlinx.coroutines.delay
+import com.example.mykass.apiservice.ServiceApiMyKass
+import com.example.mykass.modeldata.AuthResponse
+import com.example.mykass.modeldata.LoginRequest
+import com.example.mykass.modeldata.RefreshRequest
+import com.example.mykass.modeldata.RegisterRequest
+import com.example.mykass.penyimpanan.TokenStorage
 
 interface RepositoryAuth {
     suspend fun login(email: String, password: String): AuthResponse
@@ -10,32 +13,31 @@ interface RepositoryAuth {
     suspend fun logout()
 }
 
-class DummyRepositoryAuth : RepositoryAuth {
-
-    private data class Akun(val user: User, val password: String)
-    private val daftarAkun = mutableListOf(
-        Akun(User(1, "Bendahara Kelas", "bendahara@mykass.com", "Bendahara"), "bendahara123")
-    )
-    private var idBerikut = 2
+class JaringanRepositoryAuth(
+    private val service: ServiceApiMyKass,
+    private val tokenStorage: TokenStorage
+) : RepositoryAuth {
 
     override suspend fun login(email: String, password: String): AuthResponse {
-        delay(500)
-        val akun = daftarAkun.firstOrNull { it.user.email == email && it.password == password }
-            ?: throw Exception("Email atau kata sandi salah")
-        return AuthResponse("token-dummy", "refresh-dummy", akun.user)
+        val hasil = panggilApi { service.login(LoginRequest(email, password)) }
+        tokenStorage.simpanSesi(hasil.accessToken, hasil.refreshToken, hasil.user)
+        return hasil
     }
 
     override suspend fun register(nama: String, email: String, password: String): AuthResponse {
-        delay(500)
-        if (daftarAkun.any { it.user.email == email }) {
-            throw Exception("Email sudah terdaftar")
-        }
-        val baru = User(idBerikut++, nama, email, "Anggota")
-        daftarAkun.add(Akun(baru, password))
-        return AuthResponse("token-dummy", "refresh-dummy", baru)
+        val hasil = panggilApi { service.register(RegisterRequest(nama, email, password)) }
+        tokenStorage.simpanSesi(hasil.accessToken, hasil.refreshToken, hasil.user)
+        return hasil
     }
 
     override suspend fun logout() {
-        delay(200)
+        val refresh = tokenStorage.ambilRefreshToken()
+        if (refresh != null) {
+            try {
+                service.logout(RefreshRequest(refresh))
+            } catch (e: Exception) {
+            }
+        }
+        tokenStorage.hapusSesi()
     }
 }
