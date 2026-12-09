@@ -17,4 +17,24 @@ fun EntryAnggotaScreen(
     modifier: Modifier = Modifier,
     viewModel: EntryAnggotaViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
+    val state = viewModel.uiState
+
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        topBar = { AppBarMyKass(DestinasiEntryAnggota.judul, onKembali) }
+    ) { innerPadding ->
+        FormAnggota(
+            nama = state.nama,
+            onNamaChange = viewModel::ubahNama,
+            email = state.email,
+            onEmailChange = viewModel::ubahEmail,
+            password = state.password,
+            onPasswordChange = viewModel::ubahPassword,
+            pesanError = state.pesanError,
+            sedangMenyimpan = state.sedangMenyimpan,
+            teksTombol = "Simpan",
+            onSimpan = { viewModel.simpan(onBerhasil = onKembali) },
+            modifier = Modifier.padding(innerPadding)
+        )
     }
+}
