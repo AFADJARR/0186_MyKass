@@ -6,6 +6,10 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.mykass.MyKassApplication
+import com.example.mykass.viewmodel.anggota.DetailAnggotaViewModel
+import com.example.mykass.viewmodel.anggota.EditAnggotaViewModel
+import com.example.mykass.viewmodel.anggota.EntryAnggotaViewModel
+import com.example.mykass.viewmodel.anggota.HomeAnggotaViewModel
 import com.example.mykass.viewmodel.auth.LoginViewModel
 import com.example.mykass.viewmodel.auth.RegisterViewModel
 import com.example.mykass.viewmodel.beranda.BerandaViewModel
@@ -24,5 +28,9 @@ object PenyediaViewModel {
         initializer { HomeKategoriViewModel(aplikasiMyKass().container.repositoryKategori) }
         initializer { EntryKategoriViewModel(aplikasiMyKass().container.repositoryKategori) }
         initializer { EditKategoriViewModel(this.createSavedStateHandle(), aplikasiMyKass().container.repositoryKategori) }
+        initializer { HomeAnggotaViewModel(aplikasiMyKass().container.repositoryAnggota) }
+        initializer { EntryAnggotaViewModel(aplikasiMyKass().container.repositoryAnggota) }
+        initializer { DetailAnggotaViewModel(this.createSavedStateHandle(), aplikasiMyKass().container.repositoryAnggota, aplikasiMyKass().container.repositoryPembayaran) }
+        initializer { EditAnggotaViewModel(this.createSavedStateHandle(), aplikasiMyKass().container.repositoryAnggota) }
     }
 }
