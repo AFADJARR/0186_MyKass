@@ -16,3 +16,28 @@ sealed interface StatusKategori {
     data class Sukses(val daftar: List<KategoriPengeluaran>) : StatusKategori
     data class Gagal(val pesan: String) : StatusKategori
 }
+
+class HomeKategoriViewModel(
+    private val repositoryKategori: RepositoryKategori
+) : ViewModel() {
+
+    var status: StatusKategori by mutableStateOf(StatusKategori.Memuat)
+        private set
+
+    var kataCari by mutableStateOf("")
+        private set
+
+    var pesan: String? by mutableStateOf(null)
+        private set
+
+    private var jobCari: Job? = null
+
+    private suspend fun ambil(tampilkanMemuat: Boolean) {
+        if (tampilkanMemuat) status = StatusKategori.Memuat
+        status = try {
+            StatusKategori.Sukses(repositoryKategori.getKategori(kataCari))
+        } catch (e: Exception) {
+            StatusKategori.Gagal(e.message ?: "Gagal memuat kategori")
+        }
+    }
+}
