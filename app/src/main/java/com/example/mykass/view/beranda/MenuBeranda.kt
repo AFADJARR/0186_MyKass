@@ -1,5 +1,7 @@
 package com.example.mykass.view.beranda
 
+import com.example.mykass.uiicontroller.route.DestinasiKategori
+
 data class MenuBeranda(
     val judul: String,
     val deskripsi: String,
@@ -13,7 +15,7 @@ fun daftarMenu(peran: String): List<MenuBeranda> =
             MenuBeranda("Anggota", "Kelola data anggota kelas", "", false),
             MenuBeranda("Iuran", "Buat dan kelola iuran", "", false),
             MenuBeranda("Pembayaran", "Verifikasi bukti dan catat tunai", "", false),
-            MenuBeranda("Kategori Pengeluaran", "Kelola kategori pengeluaran", "", false),
+            MenuBeranda("Kategori Pengeluaran", "Kelola kategori pengeluaran", DestinasiKategori.route, true),
             MenuBeranda("Pengeluaran", "Catat pengeluaran kas", "", false)
         )
     } else {
