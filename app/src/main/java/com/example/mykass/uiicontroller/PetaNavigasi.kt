@@ -25,7 +25,6 @@ fun PetaNavigasi(
 ) {
     val pengguna by tokenStorage.pengguna.collectAsState(initial = penggunaAwal)
 
-    // Sesi berakhir (logout atau refresh token ditolak): kembali ke layar login
     LaunchedEffect(pengguna) {
         if (pengguna == null) {
             val rute = navController.currentDestination?.route
@@ -62,7 +61,10 @@ fun PetaNavigasi(
             )
         }
         composable(DestinasiBeranda.route) {
-            BerandaScreen(pengguna = pengguna)
+            BerandaScreen(
+                pengguna = pengguna,
+                onMenuKlik = { navController.navigate(it) }
+            )
         }
     }
 }
