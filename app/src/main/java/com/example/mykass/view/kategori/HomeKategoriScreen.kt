@@ -1,0 +1,135 @@
+package com.example.mykass.view.kategori
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.mykass.modeldata.KategoriPengeluaran
+import com.example.mykass.uiicontroller.route.DestinasiKategori
+import com.example.mykass.view.komponen.AppBarMyKass
+import com.example.mykass.view.komponen.DialogKonfirmasiHapus
+import com.example.mykass.view.komponen.KotakCari
+import com.example.mykass.viewmodel.PenyediaViewModel
+import com.example.mykass.viewmodel.kategori.HomeKategoriViewModel
+import com.example.mykass.viewmodel.kategori.StatusKategori
+
+@Composable
+fun HomeKategoriScreen(
+    onKembali: () -> Unit,
+    onTambah: () -> Unit,
+    onUbah: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: HomeKategoriViewModel = viewModel(factory = PenyediaViewModel.Factory)
+) {
+    val snackbar = remember { SnackbarHostState() }
+    var kategoriDihapus by remember { mutableStateOf<KategoriPengeluaran?>(null) }
+
+    LaunchedEffect(Unit) { viewModel.muat() }
+    LaunchedEffect(viewModel.pesan) {
+        viewModel.pesan?.let {
+            snackbar.showSnackbar(it)
+            viewModel.pesanDibaca()
+        }
+    }
+
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        topBar = { AppBarMyKass(DestinasiKategori.judul, onKembali) },
+        snackbarHost = { SnackbarHost(snackbar) },
+        floatingActionButton = {
+            FloatingActionButton(onClick = onTambah) {
+                Icon(Icons.Default.Add, contentDescription = "Tambah kategori")
+            }
+        }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(horizontal = 16.dp)
+        ) {
+            KotakCari(
+                nilai = viewModel.kataCari,
+                onUbah = viewModel::ubahKataCari,
+                petunjuk = "Cari kategori"
+            )
+            Spacer(Modifier.height(12.dp))
+
+            when (val status = viewModel.status) {
+                is StatusKategori.Memuat -> Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) { CircularProgressIndicator() }
+
+                is StatusKategori.Gagal -> Column {
+                    Text(text = status.pesan, color = MaterialTheme.colorScheme.error)
+                    TextButton(onClick = viewModel::muat) { Text("Coba lagi") }
+                }
+
+                is StatusKategori.Sukses -> {
+                    if (status.daftar.isEmpty()) {
+                        Text(
+                            text = if (viewModel.kataCari.isBlank()) "Belum ada kategori"
+                            else "Kategori tidak ditemukan",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    } else {
+                        LazyColumn(
+                            contentPadding = PaddingValues(bottom = 88.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            items(status.daftar, key = { it.idKategori }) { kategori ->
+                                KartuKategori(
+                                    kategori = kategori,
+                                    onUbah = { onUbah(kategori.idKategori) },
+                                    onHapus = { kategoriDihapus = kategori }
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    kategoriDihapus?.let { kategori ->
+        DialogKonfirmasiHapus(
+            pesan = "Kategori \"${kategori.nama}\" akan dihapus.",
+            onYa = {
+                viewModel.hapus(kategori)
+                kategoriDihapus = null
+            },
+            onBatal = { kategoriDihapus = null }
+        )
+    }
+}
