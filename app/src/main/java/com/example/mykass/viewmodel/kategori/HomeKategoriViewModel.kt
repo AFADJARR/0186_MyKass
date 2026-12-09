@@ -40,4 +40,33 @@ class HomeKategoriViewModel(
             StatusKategori.Gagal(e.message ?: "Gagal memuat kategori")
         }
     }
+
+    fun muat() {
+        viewModelScope.launch { ambil(tampilkanMemuat = true) }
+    }
+
+    fun ubahKataCari(nilai: String) {
+        kataCari = nilai
+        jobCari?.cancel()
+        jobCari = viewModelScope.launch {
+            delay(400) // tunggu pengguna selesai mengetik
+            ambil(tampilkanMemuat = false)
+        }
+    }
+
+    fun hapus(kategori: KategoriPengeluaran) {
+        viewModelScope.launch {
+            try {
+                repositoryKategori.hapusKategori(kategori.idKategori)
+                pesan = "Kategori dihapus"
+                ambil(tampilkanMemuat = false)
+            } catch (e: Exception) {
+                pesan = e.message ?: "Gagal menghapus kategori"
+            }
+        }
+    }
+
+    fun pesanDibaca() {
+        pesan = null
+    }
 }
