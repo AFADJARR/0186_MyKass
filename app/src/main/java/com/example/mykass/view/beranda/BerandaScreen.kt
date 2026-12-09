@@ -11,6 +11,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -57,6 +60,99 @@ fun BerandaScreen(
             items(daftarMenu(pengguna?.peran ?: "Anggota")) { menu ->
                 KartuMenu(menu = menu, onKlik = onMenuKlik)
             }
+        }
+    }
+}
+
+@Composable
+private fun Sapaan(pengguna: User?, onKeluar: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column {
+            Text(
+                text = "Halo, ${pengguna?.nama ?: ""}",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                text = pengguna?.peran ?: "",
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
+        TextButton(onClick = onKeluar) { Text("Keluar") }
+    }
+}
+
+@Composable
+private fun KartuSaldo(status: StatusRingkasan, onCobaLagi: () -> Unit) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer
+        )
+    ) {
+        Column(modifier = Modifier.padding(20.dp)) {
+            Text(text = "Saldo Kas", style = MaterialTheme.typography.labelLarge)
+            Spacer(Modifier.height(8.dp))
+            when (status) {
+                is StatusRingkasan.Memuat -> CircularProgressIndicator()
+                is StatusRingkasan.Sukses -> {
+                    val data = status.ringkasan
+                    Text(
+                        text = formatRupiah(data.saldo.toLong()),
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(Modifier.height(16.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column {
+                            Text("Pemasukan", style = MaterialTheme.typography.labelMedium)
+                            Text(
+                                formatRupiah(data.totalPemasukan.toLong()),
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                        Column(horizontalAlignment = Alignment.End) {
+                            Text("Pengeluaran", style = MaterialTheme.typography.labelMedium)
+                            Text(
+                                formatRupiah(data.totalPengeluaran.toLong()),
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                    }
+                }
+                is StatusRingkasan.Gagal -> {
+                    Text(text = status.pesan, color = MaterialTheme.colorScheme.error)
+                    TextButton(onClick = onCobaLagi) { Text("Coba lagi") }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KartuMenu(menu: MenuBeranda, onKlik: (String) -> Unit) {
+    Card(
+        onClick = { onKlik(menu.route) },
+        enabled = menu.tersedia,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(
+                text = menu.judul,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                text = if (menu.tersedia) menu.deskripsi else "Segera hadir",
+                style = MaterialTheme.typography.bodySmall
+            )
         }
     }
 }
