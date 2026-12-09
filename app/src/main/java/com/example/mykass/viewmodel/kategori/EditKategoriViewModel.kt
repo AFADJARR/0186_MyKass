@@ -44,5 +44,28 @@ class EditKategoriViewModel(
         }
     }
 
+    fun ubahNama(nilai: String) {
+        uiState = uiState.copy(nama = nilai, pesanError = null)
+    }
+
+    fun simpan(onBerhasil: () -> Unit) {
+        if (uiState.nama.isBlank()) {
+            uiState = uiState.copy(pesanError = "Nama kategori wajib diisi")
+            return
+        }
+        viewModelScope.launch {
+            uiState = uiState.copy(sedangMenyimpan = true, pesanError = null)
+            try {
+                repositoryKategori.ubahKategori(
+                    idKategori,
+                    KategoriPengeluaran(idKategori = idKategori, nama = uiState.nama.trim())
+                )
+                onBerhasil()
+            } catch (e: Exception) {
+                uiState = uiState.copy(pesanError = e.message ?: "Gagal menyimpan perubahan")
+            } finally {
+                uiState = uiState.copy(sedangMenyimpan = false)
+            }
+        }
     }
 }
