@@ -1,4 +1,4 @@
-package com.mykass.app.modeldata
+package com.example.mykass.modeldata
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -13,13 +13,8 @@ data class Pembayaran(
     val bukti: String? = null,
     @SerialName("nama_anggota") val namaAnggota: String = "",
     @SerialName("nama_iuran") val namaIuran: String = "",
-    val nominal: Int = 0
-)
-
-@Serializable
-data class CatatTunaiRequest(
-    @SerialName("id_users") val idUsers: Int,
-    @SerialName("id_iuran") val idIuran: Int
+    val nominal: Int = 0,
+    @SerialName("jatuh_tempo") val jatuhTempo: String = ""
 )
 
 @Serializable
