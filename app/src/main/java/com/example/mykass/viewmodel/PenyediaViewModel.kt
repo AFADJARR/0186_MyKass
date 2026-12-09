@@ -1,0 +1,19 @@
+package com.example.mykass.viewmodel
+
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.CreationExtras
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.mykass.MyKassApplication
+import com.example.mykass.viewmodel.auth.LoginViewModel
+import com.example.mykass.viewmodel.auth.RegisterViewModel
+
+fun CreationExtras.aplikasiMyKass(): MyKassApplication =
+    (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as MyKassApplication)
+
+object PenyediaViewModel {
+    val Factory = viewModelFactory {
+        initializer { LoginViewModel(aplikasiMyKass().container.repositoryAuth) }
+        initializer { RegisterViewModel(aplikasiMyKass().container.repositoryAuth) }
+    }
+}
