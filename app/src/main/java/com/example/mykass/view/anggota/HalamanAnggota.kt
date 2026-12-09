@@ -100,3 +100,13 @@ fun HomeAnggotaScreen(
         }
     }
 }
+
+@Composable
+private fun KartuAnggota(anggota: User, onKlik: () -> Unit) {
+    Card(onClick = onKlik, modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(text = anggota.nama, style = MaterialTheme.typography.titleMedium)
+            Text(text = anggota.email, style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
