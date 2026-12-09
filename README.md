@@ -7,9 +7,10 @@ Aplikasi Android Pengelolaan Kas Kelas: Iuran, Pembayaran, Pengeluaran, dan Sald
 | Mata kuliah | Pengembangan Aplikasi Mobile (Project Akhir 2026) |
 | Pembuat | Achmad Fadjar Mufasirin (20240140186) |
 | Platform | Android (Kotlin, Jetpack Compose), minSdk 26 (Android 8.0) |
-| Repositori | Satu repositori: folder `android/` (aplikasi) dan `backend/` (REST API) |
+| Repositori aplikasi | `0186_MyKass` (repositori ini) |
+| Repositori API | `0186_API_MyKass` (Node.js + Express + MySQL), README API berisi daftar endpoint lengkap |
 | Dokumen acuan | SRS MyKass (`docs/MyKass_SRS_0186.pdf`) |
-| Status | Tahap implementasi dimulai: setup proyek Android selesai |
+| Status | Implementasi berjalan: autentikasi, Beranda, Kategori Pengeluaran, dan Anggota selesai |
 
 ## Daftar Isi
 
@@ -63,7 +64,7 @@ MyKass adalah aplikasi Android untuk mengelola kas kelas atau organisasi secara 
 
 | Peran | Cara akun dibuat | Kegunaan |
 |---|---|---|
-| Bendahara | Dibuat lewat data awal (seed) di database, tanpa daftar | Kelola anggota, iuran, pembayaran, kategori, dan pengeluaran. Verifikasi bukti pembayaran dan catat pembayaran tunai |
+| Bendahara | Dibuat lewat skrip seed di repositori API, tanpa daftar | Kelola anggota, iuran, pembayaran, kategori, dan pengeluaran. Verifikasi bukti pembayaran dan catat pembayaran tunai |
 | Anggota | Daftar lewat aplikasi, otomatis berperan Anggota | Lihat tagihan, bayar iuran dan unggah bukti, lihat pengeluaran, dan pantau saldo kas |
 
 Login memakai satu halaman untuk kedua peran. Setelah masuk, aplikasi membaca peran dari data login lalu menampilkan menu sesuai peran.
@@ -81,7 +82,7 @@ Login memakai satu halaman untuk kedua peran. Setelah masuk, aplikasi membaca pe
 **Alur Anggota**
 
 1. Anggota mendaftar lewat aplikasi, lalu login.
-2. Anggota melihat tagihan iuran miliknya di menu Iuran dan Pembayaran.
+2. Anggota melihat tagihan iuran miliknya di menu Tagihan Saya.
 3. Anggota membayar di luar aplikasi (transfer atau tunai). Untuk transfer, anggota mengunggah foto bukti sehingga status menjadi menunggu.
 4. Setelah diverifikasi Bendahara, status menjadi lunas dan saldo kas bertambah.
 5. Anggota memantau saldo kas dan daftar pengeluaran di Beranda dan menu Pengeluaran.
@@ -96,61 +97,62 @@ Alur status pembayaran: belum → menunggu → lunas. Jika bukti ditolak, status
 | Navigasi | Navigation Compose (satu Activity dengan NavHost) |
 | State management | MVVM (ViewModel + Repository), dependency manual lewat ContainerApp dan PenyediaViewModel |
 | REST client dan JSON | Retrofit + OkHttp + kotlinx.serialization (converter Retrofit) |
-| Penyimpanan token | DataStore (rencana) |
-| Backend | Node.js + Express (folder `backend/`) |
-| Database | MySQL (dijalankan lewat Laragon) |
+| Penyimpanan sesi | DataStore Preferences (access token, refresh token, data pengguna) |
+| Refresh token | OkHttp Authenticator: saat server menjawab 401, aplikasi menukar refresh token lalu mengulang permintaan |
+| Backend | Node.js + Express, repositori terpisah `0186_API_MyKass` |
+| Database | MySQL (dijalankan lewat XAMPP) |
 | Autentikasi | JWT (access token 15 menit dan refresh token 7 hari), kata sandi di-hash dengan bcrypt |
 | File storage | Penyimpanan lokal aplikasi (app-specific storage). Bukti pembayaran juga diunggah ke server agar dapat dibuka Bendahara |
 
 ## 7. Status Fitur terhadap Pedoman PAM 2026
 
-Keterangan: ⏳ Belum dikerjakan · ✅ Selesai
+Keterangan: ⏳ Belum dikerjakan · 🚧 Sedang dikerjakan · ✅ Selesai
 
-| Ketentuan pedoman | Rencana implementasi | Status |
+| Ketentuan pedoman | Implementasi | Status |
 |---|---|---|
-| Login, register, JWT, refresh token | Layar Login dan Register, endpoint autentikasi, refresh token otomatis saat access token kedaluwarsa | ⏳ |
-| Otorisasi berbasis peran | Peran Bendahara dan Anggota. Menu berbeda per peran, backend menolak akses yang bukan haknya (403) | ⏳ |
-| Navigasi multi-halaman | Navigation Compose | ⏳ |
-| State management MVVM | ViewModel + Repository per fitur | ⏳ |
-| Minimal 4 entitas saling terhubung | 5 tabel utama: users, iuran, pembayaran, kategori_pengeluaran, pengeluaran (ditambah refresh_tokens) | ⏳ |
-| Minimal 5 fitur CRUDS penuh | Anggota, Iuran, Pembayaran, Kategori Pengeluaran, Pengeluaran | ⏳ |
-| REST API dan parsing JSON | Request ke backend sendiri dan parsing JSON | ⏳ |
-| Database MySQL | MySQL, tanpa Room | ⏳ |
+| Login, register, JWT, refresh token | Layar Login dan Register berjalan dengan API. Refresh token otomatis sudah dipasang di OkHttp dan masih perlu diuji saat access token kedaluwarsa | 🚧 |
+| Otorisasi berbasis peran | Backend menolak akses yang bukan hak dengan 403 (sudah diuji). Menu Beranda berbeda per peran. Layar fitur lain menyusul | 🚧 |
+| Navigasi multi-halaman | Navigation Compose: Login, Register, Beranda, Kategori. Fitur lain menyusul | 🚧 |
+| State management MVVM | ViewModel + Repository untuk autentikasi, Beranda, dan Kategori | 🚧 |
+| Minimal 4 entitas saling terhubung | 6 tabel: users, refresh_tokens, iuran, pembayaran, kategori_pengeluaran, pengeluaran | ✅ |
+| Minimal 5 fitur CRUDS penuh | Kategori Pengeluaran dan Anggota selesai. Iuran, Pembayaran, dan Pengeluaran menyusul | 🚧 |
+| REST API dan parsing JSON | Aplikasi memanggil API sendiri lewat Retrofit dan mem-parsing JSON dengan kotlinx.serialization | 🚧 |
+| Database MySQL | MySQL tanpa Room, skema ada di repositori API | ✅ |
 | File storage lokal | Simpan dan buka bukti pembayaran dari penyimpanan lokal | ⏳ |
-| UI hanya Jetpack Compose | Seluruh layar dibuat dengan Compose | ⏳ |
+| UI hanya Jetpack Compose | Seluruh layar dibuat dengan Compose | 🚧 |
 | README berisi status fitur dan progress mingguan | Dokumen ini | ✅ |
 
 ## 8. Status Fitur per Use Case
 
-Keterangan: ⏳ Belum dikerjakan · ✅ Selesai
+Keterangan: ⏳ Belum dikerjakan · 🚧 Sedang dikerjakan · ✅ Selesai
 
 Use case mengikuti Use Case Diagram pada SRS (Lampiran A.2). Terdapat 11 use case unik dan 11 Activity Diagram (Lampiran A.3), satu diagram untuk setiap use case.
 
 | Kode | Use Case | Aktor | Status |
 |---|---|---|---|
-| UC-01 | Autentikasi (Login dan Logout) | Bendahara, Anggota | ⏳ |
-| UC-02 | Register Akun Anggota | Anggota | ⏳ |
-| UC-03 | Lihat Beranda dan Saldo Kas | Bendahara, Anggota | ⏳ |
+| UC-01 | Autentikasi (Login dan Logout) | Bendahara, Anggota | ✅ |
+| UC-02 | Register Akun Anggota | Anggota | ✅ |
+| UC-03 | Lihat Beranda dan Saldo Kas | Bendahara, Anggota | ✅ |
 | UC-04 | Lihat Tagihan | Anggota | ⏳ |
 | UC-05 | Bayar Iuran dan Unggah Bukti Pembayaran | Anggota | ⏳ |
 | UC-06 | Lihat Pengeluaran | Anggota | ⏳ |
-| UC-07 | Kelola Anggota | Bendahara | ⏳ |
+| UC-07 | Kelola Anggota | Bendahara | ✅ |
 | UC-08 | Kelola Iuran | Bendahara | ⏳ |
 | UC-09 | Kelola Pembayaran (termasuk Catat Bayar Tunai dan Verifikasi Bukti Bayar) | Bendahara | ⏳ |
 | UC-10 | Kelola Pengeluaran | Bendahara | ⏳ |
-| UC-11 | Kelola Kategori Pengeluaran | Bendahara | ⏳ |
+| UC-11 | Kelola Kategori Pengeluaran | Bendahara | ✅ |
 
 ## 9. Matriks CRUDS
 
-Rencana endpoint (prefix `/api`):
+Endpoint yang dipakai aplikasi (prefix `/api`). Dokumentasi lengkap, termasuk contoh dan aturan bisnis, ada di README repositori `0186_API_MyKass`.
 
 | Fitur | Create | Read | Update | Delete | Search |
 |---|---|---|---|---|---|
-| Anggota | `POST /users` | `GET /users` | `PUT /users/{id}` | `DELETE /users/{id}` | `?search=` |
-| Iuran | `POST /iuran` | `GET /iuran` | `PUT /iuran/{id}` | `DELETE /iuran/{id}` | `?search=` |
-| Pembayaran | `POST /pembayaran` (catat tunai) | `GET /pembayaran` | `PUT /pembayaran/{id}` (unggah bukti), `PUT /pembayaran/{id}/verifikasi` | `DELETE /pembayaran/{id}` | `?search=`, `?status=` |
+| Anggota | `POST /auth/register` (Bendahara menambah anggota lewat register) | `GET /users`, `GET /users/{id}` | `PUT /users/{id}` | `DELETE /users/{id}` | `?search=` (nama atau email) |
+| Iuran | `POST /iuran` | `GET /iuran`, `GET /iuran/{id}` | `PUT /iuran/{id}` | `DELETE /iuran/{id}` | `?search=` |
+| Pembayaran | `POST /pembayaran/{id}/tunai` (catat tunai) | `GET /pembayaran`, `GET /pembayaran/{id}` | `POST /pembayaran/{id}/bukti` (unggah bukti), `POST /pembayaran/{id}/verifikasi` | `DELETE /pembayaran/{id}` | `?search=`, `?status=` |
 | Kategori Pengeluaran | `POST /kategori` | `GET /kategori` | `PUT /kategori/{id}` | `DELETE /kategori/{id}` | `?search=` |
-| Pengeluaran | `POST /pengeluaran` | `GET /pengeluaran` | `PUT /pengeluaran/{id}` | `DELETE /pengeluaran/{id}` | `?search=` |
+| Pengeluaran | `POST /pengeluaran` | `GET /pengeluaran`, `GET /pengeluaran/{id}` | `PUT /pengeluaran/{id}` | `DELETE /pengeluaran/{id}` | `?search=` |
 
 Endpoint tambahan: `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/logout`, dan `GET /ringkasan` (saldo kas).
 
@@ -159,7 +161,7 @@ Hak akses:
 - Bendahara mengelola seluruh data (anggota, iuran, pembayaran, kategori, dan pengeluaran).
 - Anggota hanya melihat dan mengunggah bukti untuk tagihan miliknya sendiri, serta melihat iuran, pengeluaran, dan saldo kas.
 - Kategori yang masih dipakai data pengeluaran tidak dapat dihapus (respons 409).
-- Anggota yang memiliki pembayaran lunas, akun yang sedang login, dan akun pembuat data iuran atau pengeluaran tidak dapat dihapus (respons 409).
+- Anggota yang memiliki pembayaran lunas tidak dapat dihapus (respons 409). Akun Bendahara tidak dapat diubah atau dihapus lewat endpoint anggota.
 
 ## 10. Entitas Basis Data
 
@@ -176,40 +178,54 @@ Aturan saldo kas: **saldo = total nominal pembayaran berstatus lunas dikurangi t
 
 ## 11. Struktur Proyek
 
-Rencana struktur folder (MVVM, mengikuti pola praktikum):
+Struktur folder aplikasi (MVVM, mengikuti pola praktikum):
 
 ```
-mykass/
-├── android/
-│   └── app/src/main/java/com/mykass/app/
-│       ├── apiservice/         # Interface Retrofit (ServiceApiMyKass)
-│       ├── modeldata/          # Data class: User, Iuran, Pembayaran, Kategori, Pengeluaran, request/response
-│       ├── repositori/         # ContainerApp dan repository per fitur
-│       ├── uiicontroller/
-│       │   ├── route/          # Destinasi rute per layar
-│       │   └── PetaNavigasi.kt # NavHost dan menu per peran
-│       ├── view/               # Layar Compose per fitur
-│       │   ├── auth/           # Login, Register
-│       │   ├── beranda/
-│       │   ├── anggota/
-│       │   ├── iuran/
-│       │   ├── pembayaran/
-│       │   ├── kategori/
-│       │   ├── pengeluaran/
-│       │   └── komponen/       # Komponen Compose reusable
-│       ├── viewmodel/          # ViewModel per fitur dan PenyediaViewModel
-│       ├── ui/theme/           # Color, Theme, Type
-│       └── MainActivity.kt
-├── backend/                    # Node.js + Express + MySQL
+0186_MyKass/
+├── app/src/main/java/com/example/mykass/
+│   ├── apiservice/             # Interface Retrofit (ServiceApiMyKass)
+│   ├── modeldata/              # Data class: User, Iuran, Pembayaran, Kategori, Pengeluaran, request/response
+│   ├── penyimpanan/            # TokenStorage (DataStore)
+│   ├── repositori/             # ContainerApp, repository per fitur, penanganan error API
+│   ├── uiicontroller/
+│   │   ├── route/              # Destinasi rute per layar
+│   │   └── PetaNavigasi.kt     # NavHost, pengalihan saat sesi berakhir
+│   ├── view/                   # Layar Compose per fitur
+│   │   ├── auth/               # Login, Register
+│   │   ├── beranda/            # Beranda dan menu per peran
+│   │   ├── anggota/
+│   │   ├── iuran/
+│   │   ├── pembayaran/
+│   │   ├── kategori/
+│   │   ├── pengeluaran/
+│   │   └── komponen/           # Komponen Compose reusable (app bar, kotak cari, dialog hapus, format)
+│   ├── viewmodel/              # ViewModel per fitur dan PenyediaViewModel
+│   ├── ui/theme/               # Color, Theme, Type
+│   ├── MyKassApplication.kt    # Pemegang ContainerApp
+│   └── MainActivity.kt
 ├── docs/
 │   ├── MyKass_SRS_0186.pdf
 │   └── diagram/                # Use Case, Activity Diagram, ERD
 └── README.md
 ```
 
+Backend berada di repositori terpisah `0186_API_MyKass`.
+
 ## 12. Cara Menjalankan
 
-Bagian ini akan dilengkapi setelah implementasi: kebutuhan (Android Studio, Node.js, MySQL/Laragon), konfigurasi backend, alamat API, dan akun Bendahara untuk demo.
+Kebutuhan: Android Studio (dengan emulator), Node.js (LTS), XAMPP (MySQL), dan Git.
+
+1. Siapkan dan jalankan API dari repositori `0186_API_MyKass`: nyalakan MySQL di XAMPP, impor `database/mykass.sql`, isi `.env`, jalankan `npm install`, `npm run seed`, lalu `npm run dev`. Pastikan `http://localhost:3000/api/ping` menjawab `{"status":"ok","database":"terhubung"}`.
+2. Buka proyek aplikasi ini di Android Studio, tunggu Gradle sync selesai.
+3. Jalankan di emulator (**Run**). Alamat API di aplikasi: `http://10.0.2.2:3000/api/`, yaitu alamat komputer dari sudut pandang emulator. Untuk perangkat fisik, ubah `baseUrl` di `ContainerApp.kt` menjadi alamat IP komputer di jaringan yang sama.
+
+**Akun demo**
+
+| Peran | Email | Kata sandi |
+|---|---|---|
+| Bendahara | `bendahara@mykass.com` | `bendahara123` |
+
+Akun Anggota dibuat lewat tombol Daftar di aplikasi.
 
 ## 13. Progress Mingguan
 
@@ -232,33 +248,42 @@ Kewajiban pedoman: minimal satu progress per minggu, disertai commit.
 - Dokumentasi Perancangan (-): Penambahan README, SRS, dan diagram perancangan.
 - Revisi SRS (-): Penyesuaian Use Case Diagram (11 use case) dengan Activity Diagram (11 diagram), perbaikan daftar isi otomatis, nomor halaman, dan footer.
 
+**Minggu 4 (7 Desember 2026 – 13 Desember 2026)**
+
+- Struktur MVVM Praktikum (-): Penyesuaian struktur folder dan dependensi dengan pola praktikum (ContainerApp, PenyediaViewModel, version catalog).
+- Model Data dan Layanan API (-): Pembuatan data class, interface Retrofit `ServiceApiMyKass`, dan repository jaringan beserta penanganan pesan error dari server.
+- Penyimpanan Sesi dan Refresh Token (-): Pembuatan `TokenStorage` berbasis DataStore, interceptor token, dan pembaruan token otomatis saat respons 401.
+- Autentikasi (-): Layar Login dan Register, ViewModel dengan validasi, dan pengalihan otomatis ke layar login saat sesi berakhir.
+- Beranda (-): Kartu saldo kas dari `GET /ringkasan` dan menu yang berbeda untuk Bendahara dan Anggota.
+- Kategori Pengeluaran (-): CRUDS lengkap (daftar, pencarian, tambah, ubah, hapus dengan konfirmasi) beserta komponen reusable (app bar, kotak cari, dialog hapus).
+- Anggota (-): CRUDS lengkap (daftar dengan pencarian, tambah, detail beserta riwayat tagihan, ubah, dan hapus dengan aturan anggota berpembayaran lunas tidak dapat dihapus).
+- Backend (-): Skema MySQL dan seluruh endpoint REST API dikerjakan di repositori `0186_API_MyKass`.
+
 ## 14. Rencana Pengerjaan
 
-Target: minimal 30 commit, dikerjakan bertahap. Aplikasi Android dikerjakan lebih dulu dengan data dummy, lalu dihubungkan ke backend (folder `backend/`) setelah database dan REST API siap.
+Target: minimal 30 commit, dikerjakan bertahap. Aplikasi terhubung langsung ke API (repositori `0186_API_MyKass`) sejak awal implementasi.
 
-Keterangan: ⏳ Belum dikerjakan · ✅ Selesai
+Keterangan: ⏳ Belum dikerjakan · 🚧 Sedang dikerjakan · ✅ Selesai
 
 | No | Kelompok pekerjaan | Perkiraan commit | Target minggu | Status |
 |---|---|---|---|---|
 | 1 | Setup proyek Android (minSdk 26, dependensi via version catalog) | 2 | 3 | ✅ |
 | 2 | Resource tema: strings, dimens, warna Material 3 | 2 | 3 | ✅ |
-| 3 | Komponen reusable (field, tombol, dialog konfirmasi, tampilan kosong) | 2 | 3 | ⏳ |
-| 4 | Model data dan repository dummy | 2 | 3 | ⏳ |
-| 5 | Login dan Register (ViewModel, layar, validasi) | 3 | 3 | ⏳ |
-| 6 | Navigation Compose dan menu per peran | 2 | 4 | ⏳ |
-| 7 | Beranda dan ringkasan saldo kas | 2 | 4 | ⏳ |
-| 8 | CRUDS Kategori Pengeluaran | 2 | 4 | ⏳ |
-| 9 | CRUDS Anggota | 3 | 4 | ⏳ |
-| 10 | CRUDS Pengeluaran | 3 | 4 | ⏳ |
+| 3 | Model data, ApiService, dan repository jaringan | 3 | 4 | ✅ |
+| 4 | DataStore token, ContainerApp, interceptor, dan refresh token otomatis | 3 | 4 | ✅ |
+| 5 | Login dan Register (ViewModel, layar, validasi) | 3 | 4 | ✅ |
+| 6 | Navigation Compose dan pengalihan sesi | 2 | 4 | ✅ |
+| 7 | Komponen reusable (app bar, kotak cari, dialog konfirmasi, format) | 2 | 4 | ✅ |
+| 8 | Beranda dan ringkasan saldo kas | 2 | 4 | ✅ |
+| 9 | CRUDS Kategori Pengeluaran | 3 | 4 | ✅ |
+| 10 | CRUDS Anggota | 3 | 4 | ✅ |
 | 11 | CRUDS Iuran | 3 | 5 | ⏳ |
-| 12 | Pembayaran: tagihan, unggah bukti, dan file storage lokal | 3 | 5 | ⏳ |
-| 13 | Verifikasi bukti dan catat pembayaran tunai (Bendahara) | 2 | 5 | ⏳ |
-| 14 | Skema MySQL dan backend Express (JWT, refresh token, CRUDS) | 4 | 5 | ⏳ |
-| 15 | Retrofit, ApiService, DataStore token, dan interceptor refresh token | 3 | 6 | ⏳ |
-| 16 | Menghubungkan aplikasi ke API (mengganti repository dummy) | 3 | 6 | ⏳ |
-| 17 | Validasi input, penanganan error, dan penyempurnaan UI | 2 | 6 | ⏳ |
-| 18 | Pengujian dan perbaikan bug | 2 | 6 | ⏳ |
-| 19 | README final: status fitur dan cara menjalankan | 1 | 7 | ⏳ |
+| 12 | CRUDS Pengeluaran | 3 | 5 | ⏳ |
+| 13 | Pembayaran: tagihan, unggah bukti, dan file storage lokal | 3 | 5 | ⏳ |
+| 14 | Verifikasi bukti dan catat pembayaran tunai (Bendahara) | 2 | 5 | ⏳ |
+| 15 | Validasi input, penanganan error, dan penyempurnaan UI | 2 | 6 | ⏳ |
+| 16 | Pengujian dan perbaikan bug | 2 | 6 | ⏳ |
+| 17 | README final: status fitur dan cara menjalankan | 1 | 7 | ⏳ |
 
 Jadwal minggu:
 
