@@ -1,4 +1,4 @@
-package com.mykass.app.modeldata
+package com.example.mykass.modeldata
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

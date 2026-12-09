@@ -2,8 +2,8 @@ package com.example.mykass.repositori
 
 import android.content.Context
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
-import com.mykass.app.apiservice.ServiceApiMyKass
-import com.mykass.app.penyimpanan.TokenStorage
+import com.example.mykass.apiservice.ServiceApiMyKass
+import com.example.mykass.penyimpanan.TokenStorage
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
