@@ -12,12 +12,20 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.mykass.modeldata.User
 import com.example.mykass.penyimpanan.TokenStorage
+import com.example.mykass.uiicontroller.route.DestinasiAnggota
 import com.example.mykass.uiicontroller.route.DestinasiBeranda
+import com.example.mykass.uiicontroller.route.DestinasiDetailAnggota
+import com.example.mykass.uiicontroller.route.DestinasiEditAnggota
 import com.example.mykass.uiicontroller.route.DestinasiEditKategori
+import com.example.mykass.uiicontroller.route.DestinasiEntryAnggota
 import com.example.mykass.uiicontroller.route.DestinasiEntryKategori
 import com.example.mykass.uiicontroller.route.DestinasiKategori
 import com.example.mykass.uiicontroller.route.DestinasiLogin
 import com.example.mykass.uiicontroller.route.DestinasiRegister
+import com.example.mykass.view.anggota.DetailAnggotaScreen
+import com.example.mykass.view.anggota.EditAnggotaScreen
+import com.example.mykass.view.anggota.EntryAnggotaScreen
+import com.example.mykass.view.anggota.HomeAnggotaScreen
 import com.example.mykass.view.auth.LoginScreen
 import com.example.mykass.view.auth.RegisterScreen
 import com.example.mykass.view.beranda.BerandaScreen
@@ -89,6 +97,31 @@ fun PetaNavigasi(
             arguments = listOf(navArgument(DestinasiEditKategori.argId) { type = NavType.IntType })
         ) {
             EditKategoriScreen(onKembali = { navController.popBackStack() })
+        }
+        composable(DestinasiAnggota.route) {
+            HomeAnggotaScreen(
+                onKembali = { navController.popBackStack() },
+                onTambah = { navController.navigate(DestinasiEntryAnggota.route) },
+                onDetail = { id -> navController.navigate("${DestinasiDetailAnggota.route}/$id") }
+            )
+        }
+        composable(DestinasiEntryAnggota.route) {
+            EntryAnggotaScreen(onKembali = { navController.popBackStack() })
+        }
+        composable(
+            route = DestinasiDetailAnggota.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiDetailAnggota.argId) { type = NavType.IntType })
+        ) {
+            DetailAnggotaScreen(
+                onKembali = { navController.popBackStack() },
+                onUbah = { id -> navController.navigate("${DestinasiEditAnggota.route}/$id") }
+            )
+        }
+        composable(
+            route = DestinasiEditAnggota.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiEditAnggota.argId) { type = NavType.IntType })
+        ) {
+            EditAnggotaScreen(onKembali = { navController.popBackStack() })
         }
     }
 }
