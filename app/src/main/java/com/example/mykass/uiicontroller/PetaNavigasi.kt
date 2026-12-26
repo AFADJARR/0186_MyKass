@@ -15,10 +15,13 @@ import com.example.mykass.penyimpanan.TokenStorage
 import com.example.mykass.uiicontroller.route.DestinasiAnggota
 import com.example.mykass.uiicontroller.route.DestinasiBeranda
 import com.example.mykass.uiicontroller.route.DestinasiDetailAnggota
+import com.example.mykass.uiicontroller.route.DestinasiDetailIuran
 import com.example.mykass.uiicontroller.route.DestinasiEditAnggota
 import com.example.mykass.uiicontroller.route.DestinasiEditKategori
 import com.example.mykass.uiicontroller.route.DestinasiEntryAnggota
+import com.example.mykass.uiicontroller.route.DestinasiEntryIuran
 import com.example.mykass.uiicontroller.route.DestinasiEntryKategori
+import com.example.mykass.uiicontroller.route.DestinasiIuran
 import com.example.mykass.uiicontroller.route.DestinasiKategori
 import com.example.mykass.uiicontroller.route.DestinasiLogin
 import com.example.mykass.uiicontroller.route.DestinasiRegister
@@ -29,6 +32,7 @@ import com.example.mykass.view.anggota.HomeAnggotaScreen
 import com.example.mykass.view.auth.LoginScreen
 import com.example.mykass.view.auth.RegisterScreen
 import com.example.mykass.view.beranda.BerandaScreen
+import com.example.mykass.view.iuran.HomeIuranScreen
 import com.example.mykass.view.kategori.EditKategoriScreen
 import com.example.mykass.view.kategori.EntryKategoriScreen
 import com.example.mykass.view.kategori.HomeKategoriScreen
@@ -122,6 +126,14 @@ fun PetaNavigasi(
             arguments = listOf(navArgument(DestinasiEditAnggota.argId) { type = NavType.IntType })
         ) {
             EditAnggotaScreen(onKembali = { navController.popBackStack() })
+        }
+        composable(DestinasiIuran.route) {
+            HomeIuranScreen(
+                bisaKelola = pengguna?.peran == "Bendahara",
+                onKembali = { navController.popBackStack() },
+                onTambah = { navController.navigate(DestinasiEntryIuran.route) },
+                onDetail = { id -> navController.navigate("${DestinasiDetailIuran.route}/$id") }
+            )
         }
     }
 }
