@@ -135,9 +135,9 @@ Use case mengikuti Use Case Diagram pada SRS (Lampiran A.2). Terdapat 11 use cas
 | UC-03 | Lihat Beranda dan Saldo Kas | Bendahara, Anggota | ✅ |
 | UC-04 | Lihat Tagihan | Anggota | ⏳ |
 | UC-05 | Bayar Iuran dan Unggah Bukti Pembayaran | Anggota | ⏳ |
-| UC-06 | Lihat Pengeluaran | Anggota | ⏳ |
+| UC-06 | Lihat Pengeluaran | Anggota | ✅ |
 | UC-07 | Kelola Anggota | Bendahara | ✅ |
-| UC-08 | Kelola Iuran | Bendahara | ⏳ |
+| UC-08 | Kelola Iuran | Bendahara | ✅ |
 | UC-09 | Kelola Pembayaran (termasuk Catat Bayar Tunai dan Verifikasi Bukti Bayar) | Bendahara | ⏳ |
 | UC-10 | Kelola Pengeluaran | Bendahara | ⏳ |
 | UC-11 | Kelola Kategori Pengeluaran | Bendahara | ✅ |
@@ -277,7 +277,7 @@ Keterangan: ⏳ Belum dikerjakan · 🚧 Sedang dikerjakan · ✅ Selesai
 | 8 | Beranda dan ringkasan saldo kas | 2 | 4 | ✅ |
 | 9 | CRUDS Kategori Pengeluaran | 3 | 4 | ✅ |
 | 10 | CRUDS Anggota | 3 | 4 | ✅ |
-| 11 | CRUDS Iuran | 3 | 5 | ⏳ |
+| 11 | CRUDS Iuran | 3 | 5 | ✅ |
 | 12 | CRUDS Pengeluaran | 3 | 5 | ⏳ |
 | 13 | Pembayaran: tagihan, unggah bukti, dan file storage lokal | 3 | 5 | ⏳ |
 | 14 | Verifikasi bukti dan catat pembayaran tunai (Bendahara) | 2 | 5 | ⏳ |
@@ -289,8 +289,6 @@ Jadwal minggu:
 
 | Minggu | Tanggal |
 |---|---|
-| 3 | 30 November – 6 Desember 2026 |
-| 4 | 7 – 13 Desember 2026 |
-| 5 | 14 – 20 Desember 2026 |
-| 6 | 21 – 27 Desember 2026 |
-| 7 | 28 – 29 Desember 2026 |
+| 1 | 30 November – 6 Desember 2026 |
+| 2 | 7 – 13 Desember 2026 |
+| 3 | 19 – 26 Desember 2026 |
