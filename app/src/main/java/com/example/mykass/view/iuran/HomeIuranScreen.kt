@@ -104,3 +104,20 @@ fun HomeIuranScreen(
         }
     }
 }
+
+@Composable
+private fun KartuIuran(iuran: Iuran, onKlik: () -> Unit) {
+    Card(onClick = onKlik, modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(text = iuran.nama, style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = formatRupiah(iuran.nominal.toLong()),
+                style = MaterialTheme.typography.bodyMedium
+            )
+            Text(
+                text = "Jatuh tempo: ${iuran.jatuhTempo}",
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
+    }
+}
