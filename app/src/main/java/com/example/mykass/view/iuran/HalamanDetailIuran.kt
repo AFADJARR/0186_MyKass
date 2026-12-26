@@ -165,3 +165,23 @@ fun DetailIuranScreen(
         )
     }
 }
+
+@Composable
+private fun BarisStatus(tagihan: Pembayaran) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = tagihan.namaAnggota,
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.weight(1f)
+            )
+            Text(text = labelStatus(tagihan.status), style = MaterialTheme.typography.labelLarge)
+        }
+    }
+}
