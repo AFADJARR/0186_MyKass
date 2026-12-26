@@ -17,6 +17,7 @@ import com.example.mykass.uiicontroller.route.DestinasiBeranda
 import com.example.mykass.uiicontroller.route.DestinasiDetailAnggota
 import com.example.mykass.uiicontroller.route.DestinasiDetailIuran
 import com.example.mykass.uiicontroller.route.DestinasiEditAnggota
+import com.example.mykass.uiicontroller.route.DestinasiEditIuran
 import com.example.mykass.uiicontroller.route.DestinasiEditKategori
 import com.example.mykass.uiicontroller.route.DestinasiEntryAnggota
 import com.example.mykass.uiicontroller.route.DestinasiEntryIuran
@@ -32,6 +33,8 @@ import com.example.mykass.view.anggota.HomeAnggotaScreen
 import com.example.mykass.view.auth.LoginScreen
 import com.example.mykass.view.auth.RegisterScreen
 import com.example.mykass.view.beranda.BerandaScreen
+import com.example.mykass.view.iuran.DetailIuranScreen
+import com.example.mykass.view.iuran.EntryIuranScreen
 import com.example.mykass.view.iuran.HomeIuranScreen
 import com.example.mykass.view.kategori.EditKategoriScreen
 import com.example.mykass.view.kategori.EntryKategoriScreen
@@ -133,6 +136,19 @@ fun PetaNavigasi(
                 onKembali = { navController.popBackStack() },
                 onTambah = { navController.navigate(DestinasiEntryIuran.route) },
                 onDetail = { id -> navController.navigate("${DestinasiDetailIuran.route}/$id") }
+            )
+        }
+        composable(DestinasiEntryIuran.route) {
+            EntryIuranScreen(onKembali = { navController.popBackStack() })
+        }
+        composable(
+            route = DestinasiDetailIuran.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiDetailIuran.argId) { type = NavType.IntType })
+        ) {
+            DetailIuranScreen(
+                bisaKelola = pengguna?.peran == "Bendahara",
+                onKembali = { navController.popBackStack() },
+                onUbah = { id -> navController.navigate("${DestinasiEditIuran.route}/$id") }
             )
         }
     }
