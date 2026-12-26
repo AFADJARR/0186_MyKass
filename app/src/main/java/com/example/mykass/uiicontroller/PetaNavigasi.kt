@@ -34,6 +34,7 @@ import com.example.mykass.view.auth.LoginScreen
 import com.example.mykass.view.auth.RegisterScreen
 import com.example.mykass.view.beranda.BerandaScreen
 import com.example.mykass.view.iuran.DetailIuranScreen
+import com.example.mykass.view.iuran.EditIuranScreen
 import com.example.mykass.view.iuran.EntryIuranScreen
 import com.example.mykass.view.iuran.HomeIuranScreen
 import com.example.mykass.view.kategori.EditKategoriScreen
@@ -150,6 +151,12 @@ fun PetaNavigasi(
                 onKembali = { navController.popBackStack() },
                 onUbah = { id -> navController.navigate("${DestinasiEditIuran.route}/$id") }
             )
+        }
+        composable(
+            route = DestinasiEditIuran.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiEditIuran.argId) { type = NavType.IntType })
+        ) {
+            EditIuranScreen(onKembali = { navController.popBackStack() })
         }
     }
 }
