@@ -49,4 +49,74 @@ class DetailPembayaranViewModel(
             }
         }
     }
+
+    private suspend fun muatGambar(data: Pembayaran) {
+        val berkas = PenyimpananBukti.berkasBukti(context, idPembayaran)
+        if (data.bukti.isNullOrBlank()) {
+            berkas.delete()
+            uiState = uiState.copy(gambar = null)
+            return
+        }
+        try {
+            repositoryPembayaran.unduhBukti(idPembayaran, berkas)
+        } catch (_: Exception) {
+            // gagal unduh: pakai salinan lokal bila ada
+        }
+        uiState = uiState.copy(gambar = PenyimpananBukti.bacaBitmap(berkas)?.asImageBitmap())
+    }
+
+    private fun proses(pesanSukses: String, blok: suspend () -> Pembayaran) {
+        viewModelScope.launch {
+            uiState = uiState.copy(memproses = true)
+            try {
+                val data = blok()
+                uiState = uiState.copy(data = data, pesan = pesanSukses)
+                muatGambar(data)
+            } catch (e: Exception) {
+                uiState = uiState.copy(pesan = e.message ?: "Terjadi kesalahan")
+            } finally {
+                uiState = uiState.copy(memproses = false)
+            }
+        }
+    }
+
+    fun unggah(uri: Uri) {
+        proses("Bukti terkirim, menunggu verifikasi") {
+            val sementara = File(context.cacheDir, "unggah_$idPembayaran.jpg")
+            PenyimpananBukti.simpanKompres(context, uri, sementara)
+            val hasil = repositoryPembayaran.unggahBukti(idPembayaran, sementara)
+            sementara.copyTo(PenyimpananBukti.berkasBukti(context, idPembayaran), overwrite = true)
+            sementara.delete()
+            hasil
+        }
+    }
+
+    fun verifikasi(diterima: Boolean) {
+        proses(if (diterima) "Pembayaran diterima" else "Bukti ditolak") {
+            repositoryPembayaran.verifikasi(idPembayaran, diterima)
+        }
+    }
+
+    fun catatTunai() {
+        proses("Pembayaran tunai dicatat") { repositoryPembayaran.catatTunai(idPembayaran) }
+    }
+
+    fun hapus(onBerhasil: () -> Unit) {
+        viewModelScope.launch {
+            uiState = uiState.copy(memproses = true)
+            try {
+                repositoryPembayaran.hapusPembayaran(idPembayaran)
+                PenyimpananBukti.berkasBukti(context, idPembayaran).delete()
+                onBerhasil()
+            } catch (e: Exception) {
+                uiState = uiState.copy(pesan = e.message ?: "Gagal menghapus tagihan")
+            } finally {
+                uiState = uiState.copy(memproses = false)
+            }
+        }
+    }
+
+    fun pesanDibaca() {
+        uiState = uiState.copy(pesan = null)
+    }
 }
