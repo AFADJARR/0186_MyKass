@@ -16,6 +16,7 @@ import com.example.mykass.uiicontroller.route.DestinasiAnggota
 import com.example.mykass.uiicontroller.route.DestinasiBeranda
 import com.example.mykass.uiicontroller.route.DestinasiDetailAnggota
 import com.example.mykass.uiicontroller.route.DestinasiDetailIuran
+import com.example.mykass.uiicontroller.route.DestinasiDetailPembayaran
 import com.example.mykass.uiicontroller.route.DestinasiEditAnggota
 import com.example.mykass.uiicontroller.route.DestinasiEditIuran
 import com.example.mykass.uiicontroller.route.DestinasiEditKategori
@@ -27,6 +28,7 @@ import com.example.mykass.uiicontroller.route.DestinasiEntryPengeluaran
 import com.example.mykass.uiicontroller.route.DestinasiIuran
 import com.example.mykass.uiicontroller.route.DestinasiKategori
 import com.example.mykass.uiicontroller.route.DestinasiLogin
+import com.example.mykass.uiicontroller.route.DestinasiPembayaran
 import com.example.mykass.uiicontroller.route.DestinasiPengeluaran
 import com.example.mykass.uiicontroller.route.DestinasiRegister
 import com.example.mykass.view.anggota.DetailAnggotaScreen
@@ -43,6 +45,8 @@ import com.example.mykass.view.iuran.HomeIuranScreen
 import com.example.mykass.view.kategori.EditKategoriScreen
 import com.example.mykass.view.kategori.EntryKategoriScreen
 import com.example.mykass.view.kategori.HomeKategoriScreen
+import com.example.mykass.view.pembayaran.DetailPembayaranScreen
+import com.example.mykass.view.pembayaran.HomePembayaranScreen
 import com.example.mykass.view.pengeluaran.EditPengeluaranScreen
 import com.example.mykass.view.pengeluaran.EntryPengeluaranScreen
 import com.example.mykass.view.pengeluaran.HomePengeluaranScreen
@@ -180,6 +184,15 @@ fun PetaNavigasi(
             arguments = listOf(navArgument(DestinasiEditPengeluaran.argId) { type = NavType.IntType })
         ) {
             EditPengeluaranScreen(onKembali = { navController.popBackStack() })
+        }
+        composable(DestinasiPembayaran.route) {
+            val bendahara = pengguna?.peran == "Bendahara"
+            HomePembayaranScreen(
+                judul = if (bendahara) "Pembayaran" else "Tagihan Saya",
+                tampilkanAnggota = bendahara,
+                onKembali = { navController.popBackStack() },
+                onDetail = { id -> navController.navigate("${DestinasiDetailPembayaran.route}/$id") }
+            )
         }
     }
 }
