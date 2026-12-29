@@ -20,6 +20,8 @@ import com.example.mykass.viewmodel.iuran.HomeIuranViewModel
 import com.example.mykass.viewmodel.kategori.EditKategoriViewModel
 import com.example.mykass.viewmodel.kategori.EntryKategoriViewModel
 import com.example.mykass.viewmodel.kategori.HomeKategoriViewModel
+import com.example.mykass.viewmodel.pembayaran.DetailPembayaranViewModel
+import com.example.mykass.viewmodel.pembayaran.HomePembayaranViewModel
 import com.example.mykass.viewmodel.pengeluaran.EditPengeluaranViewModel
 import com.example.mykass.viewmodel.pengeluaran.EntryPengeluaranViewModel
 import com.example.mykass.viewmodel.pengeluaran.HomePengeluaranViewModel
@@ -45,6 +47,8 @@ object PenyediaViewModel {
         initializer { EditIuranViewModel(this.createSavedStateHandle(), aplikasiMyKass().container.repositoryIuran) }
         initializer { HomePengeluaranViewModel(aplikasiMyKass().container.repositoryPengeluaran) }
         initializer { EntryPengeluaranViewModel(aplikasiMyKass().container.repositoryPengeluaran, aplikasiMyKass().container.repositoryKategori) }
-        initializer { EditPengeluaranViewModel(this.createSavedStateHandle(), aplikasiMyKass().container.repositoryPengeluaran, aplikasiMyKass().container.repositoryKategori) }
+        initializer { EditPengeluaranViewModel(this.createSavedStateHandle(), aplikasiMyKass().container.repositoryPengeluaran, aplikasiMyKass().container.repositoryKategori ) }
+        initializer { HomePembayaranViewModel(aplikasiMyKass().container.repositoryPembayaran) }
+        initializer { DetailPembayaranViewModel(this.createSavedStateHandle(), aplikasiMyKass().container.repositoryPembayaran, aplikasiMyKass()) }
     }
 }
