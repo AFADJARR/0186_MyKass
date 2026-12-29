@@ -172,5 +172,14 @@ fun PetaNavigasi(
                 onUbah = { id -> navController.navigate("${DestinasiEditPengeluaran.route}/$id") }
             )
         }
+        composable(DestinasiEntryPengeluaran.route) {
+            EntryPengeluaranScreen(onKembali = { navController.popBackStack() })
+        }
+        composable(
+            route = DestinasiEditPengeluaran.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiEditPengeluaran.argId) { type = NavType.IntType })
+        ) {
+            EditPengeluaranScreen(onKembali = { navController.popBackStack() })
+        }
     }
 }
