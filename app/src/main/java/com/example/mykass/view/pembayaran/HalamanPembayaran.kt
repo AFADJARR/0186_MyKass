@@ -123,3 +123,37 @@ fun HomePembayaranScreen(
         }
     }
 }
+
+@Composable
+private fun KartuPembayaran(
+    data: Pembayaran,
+    tampilkanAnggota: Boolean,
+    onClick: () -> Unit
+) {
+    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(
+                text = if (tampilkanAnggota) data.namaAnggota else data.namaIuran,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold
+            )
+            if (tampilkanAnggota) {
+                Text(text = data.namaIuran, style = MaterialTheme.typography.bodyMedium)
+            }
+            Text(
+                text = "${formatRupiah(data.nominal.toLong())} · jatuh tempo ${data.jatuhTempo}",
+                style = MaterialTheme.typography.bodySmall
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = teksStatusBayar(data.status),
+                style = MaterialTheme.typography.labelLarge,
+                color = when (data.status) {
+                    "lunas" -> MaterialTheme.colorScheme.primary
+                    "menunggu" -> MaterialTheme.colorScheme.tertiary
+                    else -> MaterialTheme.colorScheme.error
+                }
+            )
+        }
+    }
+}
