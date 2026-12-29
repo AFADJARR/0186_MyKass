@@ -44,4 +44,29 @@ class HomePengeluaranViewModel(
     fun muat() {
         viewModelScope.launch { ambil(tampilkanMemuat = true) }
     }
+
+    fun ubahKataCari(nilai: String) {
+        kataCari = nilai
+        jobCari?.cancel()
+        jobCari = viewModelScope.launch {
+            delay(400)
+            ambil(tampilkanMemuat = false)
+        }
+    }
+
+    fun hapus(pengeluaran: Pengeluaran) {
+        viewModelScope.launch {
+            try {
+                repositoryPengeluaran.hapusPengeluaran(pengeluaran.idPengeluaran)
+                pesan = "Pengeluaran dihapus"
+                ambil(tampilkanMemuat = false)
+            } catch (e: Exception) {
+                pesan = e.message ?: "Gagal menghapus pengeluaran"
+            }
+        }
+    }
+
+    fun pesanDibaca() {
+        pesan = null
+    }
 }
