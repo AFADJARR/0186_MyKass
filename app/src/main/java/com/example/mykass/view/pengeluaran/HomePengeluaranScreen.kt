@@ -142,3 +142,47 @@ fun HomePengeluaranScreen(
         )
     }
 }
+
+@Composable
+private fun KartuPengeluaran(
+    data: Pengeluaran,
+    bisaKelola: Boolean,
+    onUbah: () -> Unit,
+    onHapus: () -> Unit
+) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = data.judul,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Text(
+                    text = formatRupiah(data.jumlah.toLong()),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Text(
+                    text = "${data.namaKategori} · ${data.tanggal}",
+                    style = MaterialTheme.typography.bodySmall
+                )
+                if (!data.catatan.isNullOrBlank()) {
+                    Text(text = data.catatan, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            if (bisaKelola) {
+                IconButton(onClick = onUbah) {
+                    Icon(Icons.Default.Edit, contentDescription = "Ubah")
+                }
+                IconButton(onClick = onHapus) {
+                    Icon(Icons.Default.Delete, contentDescription = "Hapus")
+                }
+            }
+        }
+    }
+}
