@@ -194,5 +194,14 @@ fun PetaNavigasi(
                 onDetail = { id -> navController.navigate("${DestinasiDetailPembayaran.route}/$id") }
             )
         }
+        composable(
+            route = DestinasiDetailPembayaran.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiDetailPembayaran.argId) { type = NavType.IntType })
+        ) {
+            DetailPembayaranScreen(
+                peran = pengguna?.peran,
+                onKembali = { navController.popBackStack() }
+            )
+        }
     }
 }
