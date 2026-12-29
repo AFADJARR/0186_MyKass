@@ -180,3 +180,25 @@ fun DetailPembayaranScreen(
         )
     }
 }
+
+@Composable
+private fun InfoPembayaran(data: Pembayaran) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Baris("Anggota", data.namaAnggota)
+            Baris("Iuran", data.namaIuran)
+            Baris("Nominal", formatRupiah(data.nominal.toLong()))
+            Baris("Jatuh tempo", data.jatuhTempo)
+            Baris("Status", teksStatusBayar(data.status))
+            if (!data.tanggalBayar.isNullOrBlank()) Baris("Tanggal bayar", data.tanggalBayar)
+        }
+    }
+}
+
+@Composable
+private fun Baris(label: String, nilai: String) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(label, style = MaterialTheme.typography.bodyMedium)
+        Text(nilai, style = MaterialTheme.typography.bodyMedium)
+    }
+}
