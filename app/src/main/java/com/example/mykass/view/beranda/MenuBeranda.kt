@@ -18,12 +18,12 @@ fun daftarMenu(peran: String): List<MenuBeranda> =
             MenuBeranda("Iuran", "Buat dan kelola iuran", DestinasiIuran.route, true),
             MenuBeranda("Pembayaran", "Verifikasi bukti dan catat tunai", "", false),
             MenuBeranda("Kategori Pengeluaran", "Kelola kategori pengeluaran", DestinasiKategori.route, true),
-            MenuBeranda("Pengeluaran", "Catat pengeluaran kas", "", false)
+            MenuBeranda("Pengeluaran", "Catat pengeluaran kas", "", true)
         )
     } else {
         listOf(
             MenuBeranda("Tagihan Saya", "Lihat tagihan dan unggah bukti bayar", "", false),
             MenuBeranda("Iuran", "Daftar iuran kelas", DestinasiIuran.route, true),
-            MenuBeranda("Pengeluaran", "Lihat pengeluaran kas", "", false)
+            MenuBeranda("Pengeluaran", "Lihat pengeluaran kas", "", true)
         )
     }
