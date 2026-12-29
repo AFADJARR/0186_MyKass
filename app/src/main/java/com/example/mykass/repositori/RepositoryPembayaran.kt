@@ -3,6 +3,8 @@ package com.example.mykass.repositori
 import com.example.mykass.apiservice.ServiceApiMyKass
 import com.example.mykass.modeldata.Pembayaran
 import com.example.mykass.modeldata.VerifikasiRequest
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
@@ -20,6 +22,7 @@ interface RepositoryPembayaran {
     suspend fun unggahBukti(id: Int, berkas: File): Pembayaran
     suspend fun verifikasi(id: Int, diterima: Boolean): Pembayaran
     suspend fun hapusPembayaran(id: Int)
+    suspend fun unduhBukti(id: Int, tujuan: File)
 }
 
 class JaringanRepositoryPembayaran(private val service: ServiceApiMyKass) : RepositoryPembayaran {
@@ -48,4 +51,13 @@ class JaringanRepositoryPembayaran(private val service: ServiceApiMyKass) : Repo
 
     override suspend fun hapusPembayaran(id: Int) =
         panggilHapus { service.hapusPembayaran(id) }
+
+    override suspend fun unduhBukti(id: Int, tujuan: File) {
+        val body = panggilApi { service.getBukti(id) }
+        withContext(Dispatchers.IO) {
+            body.byteStream().use { masuk ->
+                tujuan.outputStream().use { keluar -> masuk.copyTo(keluar) }
+            }
+        }
+    }
 }
