@@ -19,12 +19,15 @@ import com.example.mykass.uiicontroller.route.DestinasiDetailIuran
 import com.example.mykass.uiicontroller.route.DestinasiEditAnggota
 import com.example.mykass.uiicontroller.route.DestinasiEditIuran
 import com.example.mykass.uiicontroller.route.DestinasiEditKategori
+import com.example.mykass.uiicontroller.route.DestinasiEditPengeluaran
 import com.example.mykass.uiicontroller.route.DestinasiEntryAnggota
 import com.example.mykass.uiicontroller.route.DestinasiEntryIuran
 import com.example.mykass.uiicontroller.route.DestinasiEntryKategori
+import com.example.mykass.uiicontroller.route.DestinasiEntryPengeluaran
 import com.example.mykass.uiicontroller.route.DestinasiIuran
 import com.example.mykass.uiicontroller.route.DestinasiKategori
 import com.example.mykass.uiicontroller.route.DestinasiLogin
+import com.example.mykass.uiicontroller.route.DestinasiPengeluaran
 import com.example.mykass.uiicontroller.route.DestinasiRegister
 import com.example.mykass.view.anggota.DetailAnggotaScreen
 import com.example.mykass.view.anggota.EditAnggotaScreen
@@ -40,6 +43,9 @@ import com.example.mykass.view.iuran.HomeIuranScreen
 import com.example.mykass.view.kategori.EditKategoriScreen
 import com.example.mykass.view.kategori.EntryKategoriScreen
 import com.example.mykass.view.kategori.HomeKategoriScreen
+import com.example.mykass.view.pengeluaran.EditPengeluaranScreen
+import com.example.mykass.view.pengeluaran.EntryPengeluaranScreen
+import com.example.mykass.view.pengeluaran.HomePengeluaranScreen
 
 @Composable
 fun PetaNavigasi(
@@ -157,6 +163,14 @@ fun PetaNavigasi(
             arguments = listOf(navArgument(DestinasiEditIuran.argId) { type = NavType.IntType })
         ) {
             EditIuranScreen(onKembali = { navController.popBackStack() })
+        }
+        composable(DestinasiPengeluaran.route) {
+            HomePengeluaranScreen(
+                bisaKelola = pengguna?.peran == "Bendahara",
+                onKembali = { navController.popBackStack() },
+                onTambah = { navController.navigate(DestinasiEntryPengeluaran.route) },
+                onUbah = { id -> navController.navigate("${DestinasiEditPengeluaran.route}/$id") }
+            )
         }
     }
 }
