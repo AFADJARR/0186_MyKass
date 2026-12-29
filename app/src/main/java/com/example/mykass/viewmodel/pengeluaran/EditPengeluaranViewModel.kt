@@ -38,10 +38,42 @@ class EditPengeluaranViewModel(
                     sedangMemuat = false
                 )
             } catch (e: Exception) {
-                uiState.copy(
-                    sedangMemuat = false,
-                    pesanError = e.message ?: "Gagal memuat pengeluaran"
+                uiState.copy(sedangMemuat = false, pesanError = e.message ?: "Gagal memuat pengeluaran")
+            }
+        }
+    }
+
+    fun ubahJudul(nilai: String) { uiState = uiState.copy(judul = nilai, pesanError = null) }
+    fun ubahJumlah(nilai: String) { uiState = uiState.copy(jumlah = nilai.filter { it.isDigit() }, pesanError = null) }
+    fun ubahTanggal(nilai: String) { uiState = uiState.copy(tanggal = nilai, pesanError = null) }
+    fun ubahKategori(id: Int) { uiState = uiState.copy(idKategori = id, pesanError = null) }
+    fun ubahCatatan(nilai: String) { uiState = uiState.copy(catatan = nilai, pesanError = null) }
+
+    fun simpan(onBerhasil: () -> Unit) {
+        val galat = validasiPengeluaran(uiState)
+        if (galat != null) {
+            uiState = uiState.copy(pesanError = galat)
+            return
+        }
+        viewModelScope.launch {
+            uiState = uiState.copy(sedangMenyimpan = true, pesanError = null)
+            try {
+                repositoryPengeluaran.ubahPengeluaran(
+                    idPengeluaran,
+                    Pengeluaran(
+                        idPengeluaran = idPengeluaran,
+                        idKategori = uiState.idKategori,
+                        judul = uiState.judul.trim(),
+                        jumlah = uiState.jumlah.toInt(),
+                        tanggal = uiState.tanggal,
+                        catatan = uiState.catatan.trim().ifBlank { null }
+                    )
                 )
+                onBerhasil()
+            } catch (e: Exception) {
+                uiState = uiState.copy(pesanError = e.message ?: "Gagal menyimpan perubahan")
+            } finally {
+                uiState = uiState.copy(sedangMenyimpan = false)
             }
         }
     }
