@@ -239,14 +239,14 @@ Kewajiban pedoman: minimal satu progress per minggu, disertai commit. Tabel beri
 - Penentuan Tema dan Konsep Aplikasi (dikerjakan sebelum repositori dibuat, belum ada commit): Tema Keuangan, ide kas kelas, peran pengguna, dan fitur utama. Nama aplikasi ditetapkan menjadi MyKass.
 - Penyusunan SRS (dikerjakan sebagai dokumen di luar repositori, dimasukkan ke repositori pada Minggu 2 dan 3): SRS Bab 1 sampai Bab 6 dan Lampiran A (Glossary, Use Case Diagram, Activity Diagram, ERD, dan Kamus Data), lalu revisi sesuai template.
 
-**Minggu 2 (30 November 2026 – 6 Desember 2026)**
+**Minggu 2 (2 Desember 2026)**
 
 - Inisialisasi Proyek Android (90dfb0b): Pembuatan repositori dan proyek Android Studio (Kotlin, Jetpack Compose, minSdk 26).
 - Resource Tema (d3e1b4d, f233fd6, dba23f1): Penambahan strings.xml, dimens.xml, dan warna tema Material 3.
 - Dependensi (2d8de82, 3d31521): Penambahan Navigation Compose, ViewModel Compose, dan Material Icons lewat version catalog.
 - Dokumentasi Perancangan (baad827, b972e3c): Penambahan README, SRS, dan diagram perancangan. Penyesuaian Use Case Diagram (11 use case) dengan Activity Diagram (11 diagram).
 
-**Minggu 3 (7 Desember 2026 – 13 Desember 2026)**
+**Minggu 3 ( 9 Desember 2026)**
 
 - Struktur MVVM Praktikum (fc9beaf, ccd76b5): Penyesuaian struktur folder dan dependensi dengan pola praktikum (ContainerApp, PenyediaViewModel, version catalog).
 - Backend (-): Skema MySQL dan seluruh endpoint REST API (autentikasi JWT dengan refresh token, anggota, iuran, pembayaran, kategori, pengeluaran, dan ringkasan) di repositori `0186_API_MyKass`, diuji lewat Postman.
@@ -255,11 +255,11 @@ Kewajiban pedoman: minimal satu progress per minggu, disertai commit. Tabel beri
 - Autentikasi dan Beranda (ad4e407, 0a01e6f): Layar Login dan Register, pengalihan otomatis saat sesi berakhir, kartu saldo kas, dan menu per peran.
 - Kategori Pengeluaran dan Anggota (cf81b7a, 6d035f8): CRUDS lengkap, termasuk komponen reusable (app bar, kotak cari, dialog hapus) dan riwayat tagihan pada detail anggota.
 
-**Minggu 4 (21 Desember 2026 – 27 Desember 2026)**
+**Minggu 4 (26 Desember 2026)**
 
 - Iuran (de3a497, a656537): CRUDS iuran dengan pemilih tanggal jatuh tempo. Tampilan Bendahara menampilkan status pembayaran per anggota, tampilan Anggota menampilkan tagihan miliknya.
 
-**Minggu 5 (29 Desember 2026 – 30 Desember 2026)**
+**Minggu 5 (30 Desember 2026)**
 
 - Pengeluaran (55b2861, 5cfdc7a): CRUDS pengeluaran dengan pilihan kategori. Saldo di Beranda ikut berubah saat pengeluaran dicatat.
 - Pembayaran dan File Storage (f158857, 0ba2898): Daftar tagihan dengan filter status, unggah bukti (kompres JPG di bawah 2 MB, simpan lokal, kirim ke server), verifikasi terima atau tolak, catat tunai, dan hapus tagihan.
