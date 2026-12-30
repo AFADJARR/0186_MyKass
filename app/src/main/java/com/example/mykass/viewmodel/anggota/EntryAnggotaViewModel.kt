@@ -5,7 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.mykass.modeldata.RegisterRequest
+import com.example.mykass.modeldata.TambahAnggotaRequest
 import com.example.mykass.repositori.RepositoryAnggota
 import kotlinx.coroutines.launch
 
@@ -13,6 +13,7 @@ data class UIStateEntryAnggota(
     val nama: String = "",
     val email: String = "",
     val password: String = "",
+    val peran: String = "Anggota",
     val sedangMenyimpan: Boolean = false,
     val pesanError: String? = null
 )
@@ -36,11 +37,16 @@ class EntryAnggotaViewModel(
         uiState = uiState.copy(password = nilai, pesanError = null)
     }
 
+    fun ubahPeran(nilai: String) {
+        uiState = uiState.copy(peran = nilai, pesanError = null)
+    }
+
     private fun validasi(): String? = when {
         uiState.nama.isBlank() || uiState.email.isBlank() || uiState.password.isBlank() ->
             "Semua kolom wajib diisi"
-        !uiState.email.contains("@") -> "Format email tidak valid"
-        uiState.password.length < 6 -> "Kata sandi minimal 6 karakter"
+        !android.util.Patterns.EMAIL_ADDRESS.matcher(uiState.email.trim()).matches() ->
+            "Format email tidak valid"
+        uiState.password.length < 8 -> "Kata sandi minimal 8 karakter"
         else -> null
     }
 
@@ -54,7 +60,12 @@ class EntryAnggotaViewModel(
             uiState = uiState.copy(sedangMenyimpan = true, pesanError = null)
             try {
                 repositoryAnggota.tambahAnggota(
-                    RegisterRequest(uiState.nama.trim(), uiState.email.trim(), uiState.password)
+                    TambahAnggotaRequest(
+                        nama = uiState.nama.trim(),
+                        email = uiState.email.trim(),
+                        password = uiState.password,
+                        peran = uiState.peran
+                    )
                 )
                 onBerhasil()
             } catch (e: Exception) {
