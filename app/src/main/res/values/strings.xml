@@ -129,4 +129,41 @@
     <string name="pembayaran_info_menunggu">Bukti sedang menunggu verifikasi Bendahara.</string>
     <string name="pembayaran_info_lunas">Pembayaran sudah lunas. Terima kasih!</string>
     <string name="pembayaran_hapus_pesan">Tagihan ini akan dihapus.</string>
+
+    <!-- Umum tambahan -->
+    <string name="data_tidak_tersedia">Data tidak tersedia</string>
+    <string name="tagihan_kosong">Belum ada tagihan</string>
+    <string name="label_jatuh_tempo">Jatuh tempo</string>
+    <string name="aksi_pilih">Pilih</string>
+    <string name="tanggal_format">yyyy-MM-dd</string>
+    <string name="tanggal_desc_pilih">Pilih tanggal</string>
+
+    <!-- Anggota -->
+    <string name="anggota_judul">Anggota</string>
+    <string name="anggota_judul_tambah">Tambah Anggota</string>
+    <string name="anggota_judul_ubah">Ubah Anggota</string>
+    <string name="anggota_judul_detail">Detail Anggota</string>
+    <string name="anggota_desc_tambah">Tambah anggota</string>
+    <string name="anggota_cari_petunjuk">Cari nama atau email</string>
+    <string name="anggota_kosong">Belum ada anggota</string>
+    <string name="anggota_tidak_ditemukan">Anggota tidak ditemukan</string>
+    <string name="anggota_label_kata_sandi_awal">Kata sandi awal (min. 6 karakter)</string>
+    <string name="anggota_riwayat">Riwayat Tagihan</string>
+    <string name="anggota_hapus_pesan">Anggota \"%1$s\" akan dihapus.</string>
+
+    <!-- Iuran -->
+    <string name="iuran_judul">Iuran</string>
+    <string name="iuran_judul_tambah">Tambah Iuran</string>
+    <string name="iuran_judul_ubah">Ubah Iuran</string>
+    <string name="iuran_judul_detail">Detail Iuran</string>
+    <string name="iuran_desc_tambah">Tambah iuran</string>
+    <string name="iuran_cari_petunjuk">Cari iuran</string>
+    <string name="iuran_kosong">Belum ada iuran</string>
+    <string name="iuran_tidak_ditemukan">Iuran tidak ditemukan</string>
+    <string name="iuran_label_nama">Nama iuran</string>
+    <string name="iuran_label_nominal">Nominal (Rp)</string>
+    <string name="iuran_jatuh_tempo">Jatuh tempo: %1$s</string>
+    <string name="iuran_status_bendahara">Status Pembayaran (%1$d dari %2$d lunas)</string>
+    <string name="iuran_tagihan_saya">Tagihan Saya</string>
+    <string name="iuran_hapus_pesan">Iuran \"%1$s\" beserta tagihannya akan dihapus.</string>
 </resources>
