@@ -8,6 +8,17 @@
     <color name="background">#F6FAF7</color>
     <color name="surface">#FFFFFF</color>
     <color name="error">#BA1A1A</color>
+    <color name="mykass_navy">#0E1B3D</color>
+    <color name="mykass_biru">#1C3A6E</color>
+    <color name="mykass_emas">#E3B65B</color>
+    <color name="mykass_krem">#F7F1E8</color>
+    <color name="mykass_lavender">#E8EAF4</color>
+    <color name="mykass_putih">#FFFFFF</color>
+    <color name="mykass_teks">#14213D</color>
+    <color name="mykass_teks_samar">#5B6784</color>
+    <color name="mykass_hijau">#2E9E5B</color>
+    <color name="mykass_merah">#D94848</color>
+
 
     <color name="pemasukan">#1B7F5C</color>
     <color name="pengeluaran">#C62828</color>

@@ -1,57 +1,62 @@
-package com.example.mykass.ui.theme
-
 import android.app.Activity
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
-
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
-
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
-)
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
+import com.example.mykass.R
+import com.example.mykass.ui.theme.Typography
 
 @Composable
-fun MyKassTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = false,
-    content: @Composable () -> Unit
-) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
+fun MyKassTheme(content: @Composable () -> Unit) {
+    val navy = colorResource(R.color.mykass_navy)
+    val emas = colorResource(R.color.mykass_emas)
+    val putih = colorResource(R.color.mykass_putih)
 
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+    val skemaWarna = lightColorScheme(
+        primary = emas,
+        onPrimary = navy,
+        primaryContainer = emas,
+        onPrimaryContainer = navy,
+        secondary = colorResource(R.color.mykass_biru),
+        onSecondary = putih,
+        secondaryContainer = navy,
+        onSecondaryContainer = putih,
+        tertiary = colorResource(R.color.mykass_teks_samar),
+        background = colorResource(R.color.mykass_krem),
+        onBackground = colorResource(R.color.mykass_teks),
+        surface = putih,
+        onSurface = colorResource(R.color.mykass_teks),
+        surfaceVariant = colorResource(R.color.mykass_lavender),
+        onSurfaceVariant = colorResource(R.color.mykass_teks_samar),
+        outline = colorResource(R.color.mykass_teks_samar),
+        error = colorResource(R.color.mykass_merah),
+        onError = putih
+    )
+
+    val bentuk = Shapes(
+        small = RoundedCornerShape(12.dp),
+        medium = RoundedCornerShape(16.dp),
+        large = RoundedCornerShape(24.dp)
+    )
+
+    // Bar status berwarna navy, jadi ikonnya harus terang
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            val window = (view.context as Activity).window
+            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
+        }
     }
 
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = skemaWarna,
+        shapes = bentuk,
         typography = Typography,
         content = content
     )
