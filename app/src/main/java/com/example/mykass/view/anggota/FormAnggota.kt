@@ -1,6 +1,8 @@
 package com.example.mykass.view.anggota
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -11,6 +13,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -34,7 +37,10 @@ fun FormAnggota(
     onSimpan: () -> Unit,
     modifier: Modifier = Modifier,
     password: String? = null,
-    onPasswordChange: (String) -> Unit = {}
+    onPasswordChange: (String) -> Unit = {},
+    labelPassword: String = stringResource(R.string.anggota_label_kata_sandi_awal),
+    peran: String? = null,
+    onPeranChange: (String) -> Unit = {}
 ) {
     Column(
         modifier = modifier
@@ -64,13 +70,31 @@ fun FormAnggota(
             OutlinedTextField(
                 value = password,
                 onValueChange = onPasswordChange,
-                label = { Text(stringResource(R.string.anggota_label_kata_sandi_awal)) },
+                label = { Text(labelPassword) },
                 singleLine = true,
                 enabled = !sedangMenyimpan,
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 modifier = Modifier.fillMaxWidth()
             )
+        }
+        if (peran != null) {
+            Spacer(Modifier.height(16.dp))
+            Text(
+                text = stringResource(R.string.anggota_label_peran),
+                style = MaterialTheme.typography.labelLarge
+            )
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("Anggota", "Bendahara").forEach { pilihan ->
+                    FilterChip(
+                        selected = peran == pilihan,
+                        onClick = { onPeranChange(pilihan) },
+                        enabled = !sedangMenyimpan,
+                        label = { Text(pilihan) }
+                    )
+                }
+            }
         }
         pesanError?.let {
             Spacer(Modifier.height(12.dp))

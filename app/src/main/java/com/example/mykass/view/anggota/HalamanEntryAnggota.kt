@@ -31,6 +31,8 @@ fun EntryAnggotaScreen(
             onEmailChange = viewModel::ubahEmail,
             password = state.password,
             onPasswordChange = viewModel::ubahPassword,
+            peran = state.peran,
+            onPeranChange = viewModel::ubahPeran,
             pesanError = state.pesanError,
             sedangMenyimpan = state.sedangMenyimpan,
             teksTombol = stringResource(R.string.aksi_simpan),
