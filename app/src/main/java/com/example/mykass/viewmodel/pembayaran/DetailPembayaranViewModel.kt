@@ -59,8 +59,8 @@ class DetailPembayaranViewModel(
         }
         try {
             repositoryPembayaran.unduhBukti(idPembayaran, berkas)
-        } catch (_: Exception) {
-            // gagal unduh: pakai salinan lokal bila ada
+        } catch (e: Exception) {
+            uiState = uiState.copy(pesan = "Gagal mengunduh bukti: ${e.message}")
         }
         uiState = uiState.copy(gambar = PenyimpananBukti.bacaBitmap(berkas)?.asImageBitmap())
     }
