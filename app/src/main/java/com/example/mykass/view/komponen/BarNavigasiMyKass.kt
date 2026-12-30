@@ -23,6 +23,8 @@ import com.example.mykass.uiicontroller.route.DestinasiIuran
 import com.example.mykass.uiicontroller.route.DestinasiPembayaran
 import com.example.mykass.uiicontroller.route.DestinasiPengeluaran
 import com.example.mykass.uiicontroller.route.DestinasiProfil
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 
 private data class ItemNavigasi(
     val route: String,
@@ -61,7 +63,15 @@ fun BarNavigasiMyKass(
                 selected = ruteSaatIni == item.route,
                 onClick = { onPilih(item.route) },
                 icon = { Icon(item.ikon, contentDescription = null) },
-                label = { Text(stringResource(item.label)) },
+                label = {
+                    Text(
+                        text = stringResource(item.label),
+                        fontSize = 10.sp,
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Clip
+                    )
+                },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = colorResource(R.color.mykass_navy),
                     selectedTextColor = colorResource(R.color.mykass_emas),
