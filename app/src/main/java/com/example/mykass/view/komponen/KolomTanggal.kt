@@ -1,7 +1,5 @@
 package com.example.mykass.view.komponen
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
@@ -20,11 +18,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.example.mykass.R
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
 
-@RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun KolomTanggal(
@@ -41,10 +40,13 @@ fun KolomTanggal(
         onValueChange = {},
         readOnly = true,
         label = { Text(label) },
-        placeholder = { Text("yyyy-MM-dd") },
+        placeholder = { Text(stringResource(R.string.tanggal_format)) },
         trailingIcon = {
             IconButton(onClick = { tampil = true }, enabled = enabled) {
-                Icon(Icons.Default.DateRange, contentDescription = "Pilih tanggal")
+                Icon(
+                    Icons.Default.DateRange,
+                    contentDescription = stringResource(R.string.tanggal_desc_pilih)
+                )
             }
         },
         modifier = modifier.fillMaxWidth()
@@ -64,9 +66,13 @@ fun KolomTanggal(
                         onPilih(Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate().toString())
                     }
                     tampil = false
-                }) { Text("Pilih") }
+                }) { Text(stringResource(R.string.aksi_pilih)) }
             },
-            dismissButton = { TextButton(onClick = { tampil = false }) { Text("Batal") } }
+            dismissButton = {
+                TextButton(onClick = { tampil = false }) {
+                    Text(stringResource(R.string.dialog_batal))
+                }
+            }
         ) {
             DatePicker(state = state)
         }

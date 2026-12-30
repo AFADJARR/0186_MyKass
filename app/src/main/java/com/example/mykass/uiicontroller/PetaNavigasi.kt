@@ -188,7 +188,6 @@ fun PetaNavigasi(
         composable(DestinasiPembayaran.route) {
             val bendahara = pengguna?.peran == "Bendahara"
             HomePembayaranScreen(
-                judul = if (bendahara) "Pembayaran" else "Tagihan Saya",
                 tampilkanAnggota = bendahara,
                 onKembali = { navController.popBackStack() },
                 onDetail = { id -> navController.navigate("${DestinasiDetailPembayaran.route}/$id") }
