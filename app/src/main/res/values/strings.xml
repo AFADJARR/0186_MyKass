@@ -40,4 +40,22 @@
     <string name="pengeluaran_hapus_pesan">Pengeluaran \"%1$s\" akan dihapus.</string>
     <string name="pengeluaran_kategori_petunjuk">Pilih kategori</string>
     <string name="pengeluaran_kategori_kosong">Belum ada kategori. Buat dulu di menu Kategori.</string>
+
+    <!-- Autentikasi -->
+    <string name="auth_merek">MyKass</string>
+    <string name="auth_logo">MK</string>
+    <string name="login_tagline">Kelola kas kelas dengan mudah dan transparan</string>
+    <string name="register_judul">Daftar Akun</string>
+    <string name="register_subjudul">Akun baru berperan sebagai Anggota</string>
+    <string name="auth_label_nama">Nama lengkap</string>
+    <string name="auth_label_email">Email</string>
+    <string name="auth_label_kata_sandi">Kata sandi</string>
+    <string name="auth_label_kata_sandi_min">Kata sandi (min. 6 karakter)</string>
+    <string name="auth_label_konfirmasi">Konfirmasi kata sandi</string>
+    <string name="auth_tampilkan">Tampilkan</string>
+    <string name="auth_sembunyikan">Sembunyikan</string>
+    <string name="auth_masuk">Masuk</string>
+    <string name="auth_daftar">Daftar</string>
+    <string name="auth_ke_register">Belum punya akun? Daftar di sini</string>
+    <string name="auth_ke_login">Sudah punya akun? Masuk di sini</string>
 </resources>
