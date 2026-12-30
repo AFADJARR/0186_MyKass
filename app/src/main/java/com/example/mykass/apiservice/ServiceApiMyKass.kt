@@ -9,6 +9,8 @@ import com.example.mykass.modeldata.Pengeluaran
 import com.example.mykass.modeldata.RefreshRequest
 import com.example.mykass.modeldata.RegisterRequest
 import com.example.mykass.modeldata.Ringkasan
+import com.example.mykass.modeldata.TambahAnggotaRequest
+import com.example.mykass.modeldata.UbahAnggotaRequest
 import com.example.mykass.modeldata.User
 import com.example.mykass.modeldata.VerifikasiRequest
 import okhttp3.MultipartBody
@@ -41,6 +43,9 @@ interface ServiceApiMyKass {
     suspend fun logout(@Body request: RefreshRequest): Response<Unit>
 
     // Anggota
+
+    @POST("users")
+    suspend fun tambahAnggota(@Body request: TambahAnggotaRequest): User
     @GET("users")
     suspend fun getAnggota(@Query("search") search: String? = null): List<User>
 
@@ -48,7 +53,7 @@ interface ServiceApiMyKass {
     suspend fun getAnggotaById(@Path("id") id: Int): User
 
     @PUT("users/{id}")
-    suspend fun ubahAnggota(@Path("id") id: Int, @Body user: User): User
+    suspend fun ubahAnggota(@Path("id") id: Int, @Body request: UbahAnggotaRequest): User
 
     @DELETE("users/{id}")
     suspend fun hapusAnggota(@Path("id") id: Int): Response<Unit>

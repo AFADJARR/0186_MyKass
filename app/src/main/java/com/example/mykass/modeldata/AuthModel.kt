@@ -28,3 +28,20 @@ data class AuthResponse(
     @SerialName("refresh_token") val refreshToken: String,
     val user: User
 )
+
+
+@Serializable
+data class TambahAnggotaRequest(
+    val nama: String,
+    val email: String,
+    val password: String,
+    val peran: String
+)
+
+@Serializable
+data class UbahAnggotaRequest(
+    val nama: String,
+    val email: String,
+    val peran: String,
+    val password: String? = null
+)
