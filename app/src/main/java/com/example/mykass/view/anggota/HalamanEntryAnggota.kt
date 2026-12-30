@@ -5,8 +5,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.mykass.uiicontroller.route.DestinasiEntryAnggota
+import com.example.mykass.R
 import com.example.mykass.view.komponen.AppBarMyKass
 import com.example.mykass.viewmodel.PenyediaViewModel
 import com.example.mykass.viewmodel.anggota.EntryAnggotaViewModel
@@ -21,7 +22,7 @@ fun EntryAnggotaScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        topBar = { AppBarMyKass(DestinasiEntryAnggota.judul, onKembali) }
+        topBar = { AppBarMyKass(stringResource(R.string.anggota_judul_tambah), onKembali) }
     ) { innerPadding ->
         FormAnggota(
             nama = state.nama,
@@ -32,7 +33,7 @@ fun EntryAnggotaScreen(
             onPasswordChange = viewModel::ubahPassword,
             pesanError = state.pesanError,
             sedangMenyimpan = state.sedangMenyimpan,
-            teksTombol = "Simpan",
+            teksTombol = stringResource(R.string.aksi_simpan),
             onSimpan = { viewModel.simpan(onBerhasil = onKembali) },
             modifier = Modifier.padding(innerPadding)
         )

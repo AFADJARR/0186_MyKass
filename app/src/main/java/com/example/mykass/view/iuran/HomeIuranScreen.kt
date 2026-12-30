@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -25,10 +26,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.mykass.R
 import com.example.mykass.modeldata.Iuran
-import com.example.mykass.uiicontroller.route.DestinasiIuran
 import com.example.mykass.view.komponen.AppBarMyKass
 import com.example.mykass.view.komponen.KotakCari
 import com.example.mykass.view.komponen.formatRupiah
@@ -49,11 +53,14 @@ fun HomeIuranScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        topBar = { AppBarMyKass(DestinasiIuran.judul, onKembali) },
+        topBar = { AppBarMyKass(stringResource(R.string.iuran_judul), onKembali) },
         floatingActionButton = {
             if (bisaKelola) {
                 FloatingActionButton(onClick = onTambah) {
-                    Icon(Icons.Default.Add, contentDescription = "Tambah iuran")
+                    Icon(
+                        Icons.Default.Add,
+                        contentDescription = stringResource(R.string.iuran_desc_tambah)
+                    )
                 }
             }
         }
@@ -64,10 +71,11 @@ fun HomeIuranScreen(
                 .padding(innerPadding)
                 .padding(horizontal = 16.dp)
         ) {
+            Spacer(Modifier.height(12.dp))
             KotakCari(
                 nilai = viewModel.kataCari,
                 onUbah = viewModel::ubahKataCari,
-                petunjuk = "Cari iuran"
+                petunjuk = stringResource(R.string.iuran_cari_petunjuk)
             )
             Spacer(Modifier.height(12.dp))
 
@@ -79,14 +87,18 @@ fun HomeIuranScreen(
 
                 is StatusIuran.Gagal -> Column {
                     Text(text = status.pesan, color = MaterialTheme.colorScheme.error)
-                    TextButton(onClick = viewModel::muat) { Text("Coba lagi") }
+                    TextButton(onClick = viewModel::muat) {
+                        Text(stringResource(R.string.aksi_coba_lagi))
+                    }
                 }
 
                 is StatusIuran.Sukses -> {
                     if (status.daftar.isEmpty()) {
                         Text(
-                            text = if (viewModel.kataCari.isBlank()) "Belum ada iuran"
-                            else "Iuran tidak ditemukan",
+                            text = stringResource(
+                                if (viewModel.kataCari.isBlank()) R.string.iuran_kosong
+                                else R.string.iuran_tidak_ditemukan
+                            ),
                             style = MaterialTheme.typography.bodyMedium
                         )
                     } else {
@@ -107,16 +119,26 @@ fun HomeIuranScreen(
 
 @Composable
 private fun KartuIuran(iuran: Iuran, onKlik: () -> Unit) {
-    Card(onClick = onKlik, modifier = Modifier.fillMaxWidth()) {
+    Card(
+        onClick = onKlik,
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = colorResource(R.color.mykass_putih)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text(text = iuran.nama, style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = iuran.nama,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold
+            )
             Text(
                 text = formatRupiah(iuran.nominal.toLong()),
                 style = MaterialTheme.typography.bodyMedium
             )
             Text(
-                text = "Jatuh tempo: ${iuran.jatuhTempo}",
-                style = MaterialTheme.typography.bodySmall
+                text = stringResource(R.string.iuran_jatuh_tempo, iuran.jatuhTempo),
+                style = MaterialTheme.typography.bodySmall,
+                color = colorResource(R.color.mykass_teks_samar)
             )
         }
     }

@@ -27,8 +27,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.example.mykass.R
 import com.example.mykass.view.komponen.KolomTanggal
 import com.example.mykass.viewmodel.pengeluaran.UIStateFormPengeluaran
 
@@ -56,7 +58,7 @@ fun FormPengeluaran(
         OutlinedTextField(
             value = state.judul,
             onValueChange = onJudul,
-            label = { Text("Judul pengeluaran") },
+            label = { Text(stringResource(R.string.pengeluaran_label_judul)) },
             singleLine = true,
             enabled = !state.sedangMenyimpan,
             modifier = Modifier.fillMaxWidth()
@@ -65,7 +67,7 @@ fun FormPengeluaran(
         OutlinedTextField(
             value = state.jumlah,
             onValueChange = onJumlah,
-            label = { Text("Jumlah (Rp)") },
+            label = { Text(stringResource(R.string.label_jumlah)) },
             singleLine = true,
             enabled = !state.sedangMenyimpan,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -73,7 +75,7 @@ fun FormPengeluaran(
         )
         Spacer(Modifier.height(12.dp))
         KolomTanggal(
-            label = "Tanggal",
+            label = stringResource(R.string.label_tanggal),
             nilai = state.tanggal,
             onPilih = onTanggal,
             enabled = !state.sedangMenyimpan
@@ -85,11 +87,14 @@ fun FormPengeluaran(
                 value = namaKategori,
                 onValueChange = {},
                 readOnly = true,
-                label = { Text("Kategori") },
-                placeholder = { Text("Pilih kategori") },
+                label = { Text(stringResource(R.string.label_kategori)) },
+                placeholder = { Text(stringResource(R.string.pengeluaran_kategori_petunjuk)) },
                 trailingIcon = {
                     IconButton(onClick = { menuTerbuka = true }, enabled = !state.sedangMenyimpan) {
-                        Icon(Icons.Default.ArrowDropDown, contentDescription = "Pilih kategori")
+                        Icon(
+                            Icons.Default.ArrowDropDown,
+                            contentDescription = stringResource(R.string.pengeluaran_kategori_petunjuk)
+                        )
                     }
                 },
                 modifier = Modifier.fillMaxWidth()
@@ -97,7 +102,7 @@ fun FormPengeluaran(
             DropdownMenu(expanded = menuTerbuka, onDismissRequest = { menuTerbuka = false }) {
                 if (state.daftarKategori.isEmpty()) {
                     DropdownMenuItem(
-                        text = { Text("Belum ada kategori. Buat dulu di menu Kategori.") },
+                        text = { Text(stringResource(R.string.pengeluaran_kategori_kosong)) },
                         onClick = { menuTerbuka = false }
                     )
                 }
@@ -117,7 +122,7 @@ fun FormPengeluaran(
         OutlinedTextField(
             value = state.catatan,
             onValueChange = onCatatan,
-            label = { Text("Catatan (opsional)") },
+            label = { Text(stringResource(R.string.label_catatan)) },
             enabled = !state.sedangMenyimpan,
             minLines = 2,
             modifier = Modifier.fillMaxWidth()

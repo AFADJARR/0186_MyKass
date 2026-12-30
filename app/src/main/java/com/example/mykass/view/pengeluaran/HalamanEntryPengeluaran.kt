@@ -8,8 +8,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.mykass.uiicontroller.route.DestinasiEntryPengeluaran
+import com.example.mykass.R
 import com.example.mykass.view.komponen.AppBarMyKass
 import com.example.mykass.viewmodel.PenyediaViewModel
 import com.example.mykass.viewmodel.pengeluaran.EntryPengeluaranViewModel
@@ -24,7 +25,7 @@ fun EntryPengeluaranScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        topBar = { AppBarMyKass(DestinasiEntryPengeluaran.judul, onKembali) }
+        topBar = { AppBarMyKass(stringResource(R.string.pengeluaran_judul_tambah), onKembali) }
     ) { innerPadding ->
         if (state.sedangMemuat) {
             Box(
@@ -39,7 +40,7 @@ fun EntryPengeluaranScreen(
                 onTanggal = viewModel::ubahTanggal,
                 onKategori = viewModel::ubahKategori,
                 onCatatan = viewModel::ubahCatatan,
-                teksTombol = "Simpan",
+                teksTombol = stringResource(R.string.aksi_simpan),
                 onSimpan = { viewModel.simpan(onBerhasil = onKembali) },
                 modifier = Modifier.padding(innerPadding)
             )
