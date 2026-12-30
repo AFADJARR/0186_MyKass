@@ -121,13 +121,16 @@ fun BerandaScreen(
                     )
                 }
 
-                Text(
-                    text = stringResource(R.string.beranda_menu),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
-                )
-                daftarMenu(pengguna?.peran ?: "Anggota").forEach { menu ->
-                    KartuMenu(menu = menu, onKlik = onMenuKlik)
+                val menu = daftarMenu(pengguna?.peran ?: "Anggota")
+                if (menu.isNotEmpty()) {
+                    Text(
+                        text = stringResource(R.string.beranda_menu),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    menu.forEach { item ->
+                        KartuMenu(menu = item, onKlik = onMenuKlik)
+                    }
                 }
             }
         }
