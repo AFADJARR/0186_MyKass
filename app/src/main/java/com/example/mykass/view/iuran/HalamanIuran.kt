@@ -16,8 +16,10 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.example.mykass.R
 import com.example.mykass.view.komponen.KolomTanggal
 
 @Composable
@@ -42,7 +44,7 @@ fun FormIuran(
         OutlinedTextField(
             value = nama,
             onValueChange = onNamaChange,
-            label = { Text("Nama iuran") },
+            label = { Text(stringResource(R.string.iuran_label_nama)) },
             singleLine = true,
             enabled = !sedangMenyimpan,
             modifier = Modifier.fillMaxWidth()
@@ -51,7 +53,7 @@ fun FormIuran(
         OutlinedTextField(
             value = nominal,
             onValueChange = onNominalChange,
-            label = { Text("Nominal (Rp)") },
+            label = { Text(stringResource(R.string.iuran_label_nominal)) },
             singleLine = true,
             enabled = !sedangMenyimpan,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -59,7 +61,7 @@ fun FormIuran(
         )
         Spacer(Modifier.height(12.dp))
         KolomTanggal(
-            label = "Jatuh tempo",
+            label = stringResource(R.string.label_jatuh_tempo),
             nilai = jatuhTempo,
             onPilih = onJatuhTempoChange,
             enabled = !sedangMenyimpan
@@ -72,7 +74,10 @@ fun FormIuran(
         Button(
             onClick = onSimpan,
             enabled = !sedangMenyimpan,
-            modifier = Modifier.fillMaxWidth()
+            shape = MaterialTheme.shapes.medium,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp)
         ) {
             if (sedangMenyimpan) {
                 CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)

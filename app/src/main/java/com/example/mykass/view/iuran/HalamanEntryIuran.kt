@@ -5,8 +5,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.mykass.uiicontroller.route.DestinasiEntryIuran
+import com.example.mykass.R
 import com.example.mykass.view.komponen.AppBarMyKass
 import com.example.mykass.viewmodel.PenyediaViewModel
 import com.example.mykass.viewmodel.iuran.EntryIuranViewModel
@@ -21,7 +22,7 @@ fun EntryIuranScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        topBar = { AppBarMyKass(DestinasiEntryIuran.judul, onKembali) }
+        topBar = { AppBarMyKass(stringResource(R.string.iuran_judul_tambah), onKembali) }
     ) { innerPadding ->
         FormIuran(
             nama = state.nama,
@@ -32,7 +33,7 @@ fun EntryIuranScreen(
             onJatuhTempoChange = viewModel::ubahJatuhTempo,
             pesanError = state.pesanError,
             sedangMenyimpan = state.sedangMenyimpan,
-            teksTombol = "Simpan",
+            teksTombol = stringResource(R.string.aksi_simpan),
             onSimpan = { viewModel.simpan(onBerhasil = onKembali) },
             modifier = Modifier.padding(innerPadding)
         )

@@ -8,8 +8,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.mykass.uiicontroller.route.DestinasiEditIuran
+import com.example.mykass.R
 import com.example.mykass.view.komponen.AppBarMyKass
 import com.example.mykass.viewmodel.PenyediaViewModel
 import com.example.mykass.viewmodel.iuran.EditIuranViewModel
@@ -24,7 +25,7 @@ fun EditIuranScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        topBar = { AppBarMyKass(DestinasiEditIuran.judul, onKembali) }
+        topBar = { AppBarMyKass(stringResource(R.string.iuran_judul_ubah), onKembali) }
     ) { innerPadding ->
         if (state.sedangMemuat) {
             Box(
@@ -43,7 +44,7 @@ fun EditIuranScreen(
                 onJatuhTempoChange = viewModel::ubahJatuhTempo,
                 pesanError = state.pesanError,
                 sedangMenyimpan = state.sedangMenyimpan,
-                teksTombol = "Simpan perubahan",
+                teksTombol = stringResource(R.string.aksi_simpan_perubahan),
                 onSimpan = { viewModel.simpan(onBerhasil = onKembali) },
                 modifier = Modifier.padding(innerPadding)
             )
