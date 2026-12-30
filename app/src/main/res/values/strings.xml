@@ -18,4 +18,25 @@
     <string name="nav_pembayaran">Pembayaran</string>
     <string name="nav_pengeluaran">Pengeluaran</string>
     <string name="nav_lainnya">Lainnya</string>
+
+    <!-- Umum -->
+    <string name="aksi_simpan_perubahan">Simpan perubahan</string>
+    <string name="aksi_coba_lagi">Coba lagi</string>
+    <string name="label_jumlah">Jumlah (Rp)</string>
+    <string name="label_tanggal">Tanggal</string>
+    <string name="label_kategori">Kategori</string>
+    <string name="label_catatan">Catatan (opsional)</string>
+
+    <!-- Pengeluaran -->
+    <string name="pengeluaran_judul">Pengeluaran</string>
+    <string name="pengeluaran_judul_tambah">Tambah Pengeluaran</string>
+    <string name="pengeluaran_judul_ubah">Ubah Pengeluaran</string>
+    <string name="pengeluaran_desc_tambah">Tambah pengeluaran</string>
+    <string name="pengeluaran_label_judul">Judul pengeluaran</string>
+    <string name="pengeluaran_cari_petunjuk">Cari judul atau catatan</string>
+    <string name="pengeluaran_kosong">Belum ada pengeluaran</string>
+    <string name="pengeluaran_tidak_ditemukan">Pengeluaran tidak ditemukan</string>
+    <string name="pengeluaran_hapus_pesan">Pengeluaran \"%1$s\" akan dihapus.</string>
+    <string name="pengeluaran_kategori_petunjuk">Pilih kategori</string>
+    <string name="pengeluaran_kategori_kosong">Belum ada kategori. Buat dulu di menu Kategori.</string>
 </resources>
