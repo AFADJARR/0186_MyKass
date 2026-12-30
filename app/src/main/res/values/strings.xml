@@ -80,4 +80,53 @@
     <string name="menu_pengeluaran_desk_anggota">Lihat pengeluaran kas</string>
     <string name="menu_tagihan">Tagihan Saya</string>
     <string name="menu_tagihan_desk">Lihat tagihan dan unggah bukti bayar</string>
+
+    <!-- Dialog -->
+    <string name="dialog_hapus_judul">Hapus data?</string>
+    <string name="dialog_batal">Batal</string>
+
+    <!-- Kategori -->
+    <string name="kategori_judul">Kategori Pengeluaran</string>
+    <string name="kategori_judul_tambah">Tambah Kategori</string>
+    <string name="kategori_judul_ubah">Ubah Kategori</string>
+    <string name="kategori_desc_tambah">Tambah kategori</string>
+    <string name="kategori_cari_petunjuk">Cari kategori</string>
+    <string name="kategori_kosong">Belum ada kategori</string>
+    <string name="kategori_tidak_ditemukan">Kategori tidak ditemukan</string>
+    <string name="kategori_hapus_pesan">Kategori \"%1$s\" akan dihapus.</string>
+    <string name="kategori_label_nama">Nama kategori</string>
+
+    <!-- Pembayaran -->
+    <string name="pembayaran_judul_bendahara">Pembayaran</string>
+    <string name="pembayaran_judul_anggota">Tagihan Saya</string>
+    <string name="pembayaran_judul_detail">Detail Pembayaran</string>
+    <string name="pembayaran_cari_anggota">Cari anggota atau iuran</string>
+    <string name="pembayaran_cari_iuran">Cari iuran</string>
+    <string name="pembayaran_kosong">Tidak ada data pembayaran</string>
+    <string name="pembayaran_data_kosong">Data tidak ditemukan</string>
+    <string name="pembayaran_nominal_tempo">%1$s · jatuh tempo %2$s</string>
+    <string name="filter_semua">Semua</string>
+    <string name="filter_belum">Belum</string>
+    <string name="filter_menunggu">Menunggu</string>
+    <string name="filter_lunas">Lunas</string>
+    <string name="status_belum">Belum bayar</string>
+    <string name="status_menunggu">Menunggu verifikasi</string>
+    <string name="status_lunas">Lunas</string>
+    <string name="pembayaran_label_anggota">Anggota</string>
+    <string name="pembayaran_label_iuran">Iuran</string>
+    <string name="pembayaran_label_nominal">Nominal</string>
+    <string name="pembayaran_label_tempo">Jatuh tempo</string>
+    <string name="pembayaran_label_status">Status</string>
+    <string name="pembayaran_label_tanggal_bayar">Tanggal bayar</string>
+    <string name="pembayaran_bukti_judul">Bukti pembayaran</string>
+    <string name="pembayaran_bukti_belum">Belum ada bukti</string>
+    <string name="pembayaran_bukti_gagal">Bukti tidak dapat ditampilkan</string>
+    <string name="aksi_terima">Terima</string>
+    <string name="aksi_tolak">Tolak</string>
+    <string name="pembayaran_aksi_unggah">Pilih dan unggah bukti</string>
+    <string name="pembayaran_aksi_tunai">Catat bayar tunai</string>
+    <string name="pembayaran_aksi_hapus">Hapus tagihan</string>
+    <string name="pembayaran_info_menunggu">Bukti sedang menunggu verifikasi Bendahara.</string>
+    <string name="pembayaran_info_lunas">Pembayaran sudah lunas. Terima kasih!</string>
+    <string name="pembayaran_hapus_pesan">Tagihan ini akan dihapus.</string>
 </resources>
