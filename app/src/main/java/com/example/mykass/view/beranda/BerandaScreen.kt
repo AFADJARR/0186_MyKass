@@ -58,6 +58,7 @@ fun BerandaScreen(
     LaunchedEffect(Unit) { viewModel.muatRingkasan() }
 
     val status = viewModel.status
+    val bendahara = pengguna?.peran == "Bendahara"
 
     Scaffold(modifier = modifier.fillMaxSize()) { innerPadding ->
         Column(
@@ -78,22 +79,46 @@ fun BerandaScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 if (status is StatusRingkasan.Sukses) {
+                    val r = status.ringkasan
+
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         KartuArus(
                             label = stringResource(R.string.beranda_pemasukan),
-                            nilai = formatRupiah(status.ringkasan.totalPemasukan.toLong()),
+                            nilai = formatRupiah(r.totalPemasukan.toLong()),
                             ikon = Icons.Default.KeyboardArrowUp,
                             warna = colorResource(R.color.mykass_hijau),
                             modifier = Modifier.weight(1f)
                         )
                         KartuArus(
                             label = stringResource(R.string.beranda_pengeluaran),
-                            nilai = formatRupiah(status.ringkasan.totalPengeluaran.toLong()),
+                            nilai = formatRupiah(r.totalPengeluaran.toLong()),
                             ikon = Icons.Default.KeyboardArrowDown,
                             warna = colorResource(R.color.mykass_merah),
                             modifier = Modifier.weight(1f)
                         )
                     }
+
+                    // REQ-39: ringkasan sesuai peran
+                    KartuRingkasanPeran(
+                        judul = stringResource(
+                            if (bendahara) R.string.beranda_menunggu else R.string.beranda_tagihan_belum
+                        ),
+                        isi = when {
+                            bendahara && r.menungguVerifikasi == 0 ->
+                                stringResource(R.string.beranda_menunggu_kosong)
+                            bendahara ->
+                                stringResource(R.string.beranda_menunggu_isi, r.menungguVerifikasi)
+                            r.tagihanBelumLunas == 0 ->
+                                stringResource(R.string.beranda_tagihan_lunas_semua)
+                            else -> stringResource(
+                                R.string.beranda_tagihan_isi,
+                                r.tagihanBelumLunas,
+                                formatRupiah(r.totalTagihanBelumLunas.toLong())
+                            )
+                        },
+                        warna = if (bendahara || r.tagihanBelumLunas > 0)
+                            colorResource(R.color.mykass_emas) else colorResource(R.color.mykass_hijau)
+                    )
                 }
 
                 Text(
@@ -221,6 +246,39 @@ private fun KartuArus(
                 )
                 Text(
                     text = nilai,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun KartuRingkasanPeran(judul: String, isi: String, warna: Color) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = colorResource(R.color.mykass_putih)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(10.dp)
+                    .background(warna, CircleShape)
+            )
+            Spacer(Modifier.width(12.dp))
+            Column {
+                Text(
+                    text = judul,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = colorResource(R.color.mykass_teks_samar)
+                )
+                Text(
+                    text = isi,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )

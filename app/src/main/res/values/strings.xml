@@ -84,6 +84,13 @@
     <string name="menu_pengeluaran_desk_anggota">Lihat pengeluaran kas</string>
     <string name="menu_tagihan">Tagihan Saya</string>
     <string name="menu_tagihan_desk">Lihat tagihan dan unggah bukti bayar</string>
+    <string name="beranda_ringkasan_saya">Ringkasan Saya</string>
+    <string name="beranda_tagihan_belum">Tagihan belum lunas</string>
+    <string name="beranda_tagihan_isi">%1$d tagihan · %2$s</string>
+    <string name="beranda_tagihan_lunas_semua">Semua tagihanmu sudah lunas</string>
+    <string name="beranda_menunggu">Menunggu verifikasi</string>
+    <string name="beranda_menunggu_isi">%1$d pembayaran</string>
+    <string name="beranda_menunggu_kosong">Tidak ada pembayaran yang menunggu</string>
 
     <!-- Dialog -->
     <string name="dialog_hapus_judul">Hapus data?</string>
