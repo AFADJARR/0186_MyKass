@@ -179,4 +179,10 @@
     <string name="anggota_label_kata_sandi_awal">Kata sandi awal (min. 8 karakter)</string>
     <string name="anggota_label_peran">Peran</string>
     <string name="anggota_label_reset_sandi">Reset kata sandi (kosongkan jika tidak diubah)</string>
+
+    <string name="nav_profil">Profil</string>
+    <string name="profil_nama">Nama</string>
+    <string name="profil_email">Email</string>
+    <string name="profil_peran">Peran</string>
+    <string name="profil_keluar">Keluar</string>
 </resources>
