@@ -30,7 +30,7 @@ suspend fun <T> panggilApi(blok: suspend () -> T): T {
     } catch (e: HttpException) {
         throw Exception(ambilPesan(e.response()?.errorBody()?.string(), e.code()))
     } catch (e: IOException) {
-        throw Exception("Tidak dapat terhubung ke server")
+        throw Exception("Koneksi gagal. Periksa jaringan atau coba lagi")
     }
 }
 

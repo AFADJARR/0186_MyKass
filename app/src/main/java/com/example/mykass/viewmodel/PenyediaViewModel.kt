@@ -25,6 +25,7 @@ import com.example.mykass.viewmodel.pembayaran.HomePembayaranViewModel
 import com.example.mykass.viewmodel.pengeluaran.EditPengeluaranViewModel
 import com.example.mykass.viewmodel.pengeluaran.EntryPengeluaranViewModel
 import com.example.mykass.viewmodel.pengeluaran.HomePengeluaranViewModel
+import com.example.mykass.viewmodel.profil.ProfilViewModel
 
 fun CreationExtras.aplikasiMyKass(): MyKassApplication =
     (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as MyKassApplication)
@@ -50,5 +51,6 @@ object PenyediaViewModel {
         initializer { EditPengeluaranViewModel(this.createSavedStateHandle(), aplikasiMyKass().container.repositoryPengeluaran, aplikasiMyKass().container.repositoryKategori ) }
         initializer { HomePembayaranViewModel(aplikasiMyKass().container.repositoryPembayaran) }
         initializer { DetailPembayaranViewModel(this.createSavedStateHandle(), aplikasiMyKass().container.repositoryPembayaran, aplikasiMyKass()) }
+        initializer { ProfilViewModel(aplikasiMyKass().container.repositoryAuth) }
     }
 }

@@ -14,6 +14,7 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.HttpException
 import retrofit2.Retrofit
+import java.util.concurrent.TimeUnit
 
 interface ContainerApp {
     val tokenStorage: TokenStorage
@@ -48,10 +49,15 @@ class DefaultContainerApp(context: Context) : ContainerApp {
         .build()
 
     private val serviceTanpaToken: ServiceApiMyKass by lazy {
-        buatRetrofit(OkHttpClient.Builder().addInterceptor(logging).build())
-            .create(ServiceApiMyKass::class.java)
+        buatRetrofit(
+            OkHttpClient.Builder()
+                .connectTimeout(15, TimeUnit.SECONDS)
+                .readTimeout(15, TimeUnit.SECONDS)
+                .writeTimeout(15, TimeUnit.SECONDS)
+                .addInterceptor(logging)
+                .build()
+        ).create(ServiceApiMyKass::class.java)
     }
-
     private val tempelToken = Interceptor { chain ->
         val token = runBlocking { tokenStorage.ambilAccessToken() }
         val permintaan = chain.request().newBuilder().apply {
@@ -97,6 +103,9 @@ class DefaultContainerApp(context: Context) : ContainerApp {
 
     private val klien: OkHttpClient by lazy {
         OkHttpClient.Builder()
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(15, TimeUnit.SECONDS)
+            .writeTimeout(15, TimeUnit.SECONDS)
             .addInterceptor(tempelToken)
             .addInterceptor(logging)
             .authenticator(pembaruToken)
