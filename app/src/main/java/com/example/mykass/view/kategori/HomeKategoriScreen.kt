@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -35,10 +36,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.mykass.R
 import com.example.mykass.modeldata.KategoriPengeluaran
-import com.example.mykass.uiicontroller.route.DestinasiKategori
 import com.example.mykass.view.komponen.AppBarMyKass
 import com.example.mykass.view.komponen.DialogKonfirmasiHapus
 import com.example.mykass.view.komponen.KotakCari
@@ -67,11 +71,14 @@ fun HomeKategoriScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        topBar = { AppBarMyKass(DestinasiKategori.judul, onKembali) },
+        topBar = { AppBarMyKass(stringResource(R.string.kategori_judul), onKembali) },
         snackbarHost = { SnackbarHost(snackbar) },
         floatingActionButton = {
             FloatingActionButton(onClick = onTambah) {
-                Icon(Icons.Default.Add, contentDescription = "Tambah kategori")
+                Icon(
+                    Icons.Default.Add,
+                    contentDescription = stringResource(R.string.kategori_desc_tambah)
+                )
             }
         }
     ) { innerPadding ->
@@ -81,10 +88,11 @@ fun HomeKategoriScreen(
                 .padding(innerPadding)
                 .padding(horizontal = 16.dp)
         ) {
+            Spacer(Modifier.height(12.dp))
             KotakCari(
                 nilai = viewModel.kataCari,
                 onUbah = viewModel::ubahKataCari,
-                petunjuk = "Cari kategori"
+                petunjuk = stringResource(R.string.kategori_cari_petunjuk)
             )
             Spacer(Modifier.height(12.dp))
 
@@ -96,14 +104,18 @@ fun HomeKategoriScreen(
 
                 is StatusKategori.Gagal -> Column {
                     Text(text = status.pesan, color = MaterialTheme.colorScheme.error)
-                    TextButton(onClick = viewModel::muat) { Text("Coba lagi") }
+                    TextButton(onClick = viewModel::muat) {
+                        Text(stringResource(R.string.aksi_coba_lagi))
+                    }
                 }
 
                 is StatusKategori.Sukses -> {
                     if (status.daftar.isEmpty()) {
                         Text(
-                            text = if (viewModel.kataCari.isBlank()) "Belum ada kategori"
-                            else "Kategori tidak ditemukan",
+                            text = stringResource(
+                                if (viewModel.kataCari.isBlank()) R.string.kategori_kosong
+                                else R.string.kategori_tidak_ditemukan
+                            ),
                             style = MaterialTheme.typography.bodyMedium
                         )
                     } else {
@@ -127,7 +139,7 @@ fun HomeKategoriScreen(
 
     kategoriDihapus?.let { kategori ->
         DialogKonfirmasiHapus(
-            pesan = "Kategori \"${kategori.nama}\" akan dihapus.",
+            pesan = stringResource(R.string.kategori_hapus_pesan, kategori.nama),
             onYa = {
                 viewModel.hapus(kategori)
                 kategoriDihapus = null
@@ -143,7 +155,11 @@ private fun KartuKategori(
     onUbah: () -> Unit,
     onHapus: () -> Unit
 ) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = colorResource(R.color.mykass_putih)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -153,13 +169,14 @@ private fun KartuKategori(
             Text(
                 text = kategori.nama,
                 style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.weight(1f)
             )
             IconButton(onClick = onUbah) {
-                Icon(Icons.Default.Edit, contentDescription = "Ubah")
+                Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.aksi_ubah))
             }
             IconButton(onClick = onHapus) {
-                Icon(Icons.Default.Delete, contentDescription = "Hapus")
+                Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.aksi_hapus))
             }
         }
     }

@@ -4,6 +4,8 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.example.mykass.R
 
 @Composable
 fun DialogKonfirmasiHapus(
@@ -13,9 +15,13 @@ fun DialogKonfirmasiHapus(
 ) {
     AlertDialog(
         onDismissRequest = onBatal,
-        title = { Text("Hapus data?") },
+        title = { Text(stringResource(R.string.dialog_hapus_judul)) },
         text = { Text(pesan) },
-        confirmButton = { TextButton(onClick = onYa) { Text("Hapus") } },
-        dismissButton = { TextButton(onClick = onBatal) { Text("Batal") } }
+        confirmButton = {
+            TextButton(onClick = onYa) { Text(stringResource(R.string.aksi_hapus)) }
+        },
+        dismissButton = {
+            TextButton(onClick = onBatal) { Text(stringResource(R.string.dialog_batal)) }
+        }
     )
 }
