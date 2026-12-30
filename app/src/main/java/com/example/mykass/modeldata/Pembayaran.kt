@@ -21,3 +21,9 @@ data class Pembayaran(
 data class VerifikasiRequest(
     val diterima: Boolean
 )
+
+@Serializable
+data class TunaiRequest(
+    @SerialName("id_users") val idUsers: Int,
+    @SerialName("id_iuran") val idIuran: Int
+)

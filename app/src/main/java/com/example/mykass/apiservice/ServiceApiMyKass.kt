@@ -10,6 +10,7 @@ import com.example.mykass.modeldata.RefreshRequest
 import com.example.mykass.modeldata.RegisterRequest
 import com.example.mykass.modeldata.Ringkasan
 import com.example.mykass.modeldata.TambahAnggotaRequest
+import com.example.mykass.modeldata.TunaiRequest
 import com.example.mykass.modeldata.UbahAnggotaRequest
 import com.example.mykass.modeldata.User
 import com.example.mykass.modeldata.VerifikasiRequest
@@ -86,8 +87,9 @@ interface ServiceApiMyKass {
     @GET("pembayaran/{id}")
     suspend fun getPembayaranById(@Path("id") id: Int): Pembayaran
 
-    @POST("pembayaran/{id}/tunai")
-    suspend fun catatTunai(@Path("id") id: Int): Pembayaran
+    @POST("pembayaran")
+    suspend fun catatTunai(@Body request: TunaiRequest): Pembayaran
+
 
     @Multipart
     @POST("pembayaran/{id}/bukti")
@@ -96,7 +98,7 @@ interface ServiceApiMyKass {
         @Part bukti: MultipartBody.Part
     ): Pembayaran
 
-    @POST("pembayaran/{id}/verifikasi")
+    @PUT("pembayaran/{id}/verifikasi")
     suspend fun verifikasi(
         @Path("id") id: Int,
         @Body request: VerifikasiRequest

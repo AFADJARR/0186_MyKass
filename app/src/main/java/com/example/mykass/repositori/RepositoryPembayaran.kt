@@ -2,6 +2,7 @@ package com.example.mykass.repositori
 
 import com.example.mykass.apiservice.ServiceApiMyKass
 import com.example.mykass.modeldata.Pembayaran
+import com.example.mykass.modeldata.TunaiRequest
 import com.example.mykass.modeldata.VerifikasiRequest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -35,8 +36,10 @@ class JaringanRepositoryPembayaran(private val service: ServiceApiMyKass) : Repo
     override suspend fun getPembayaranById(id: Int): Pembayaran =
         panggilApi { service.getPembayaranById(id) }
 
-    override suspend fun catatTunai(id: Int): Pembayaran =
-        panggilApi { service.catatTunai(id) }
+    override suspend fun catatTunai(id: Int): Pembayaran = panggilApi {
+        val tagihan = service.getPembayaranById(id)
+        service.catatTunai(TunaiRequest(tagihan.idUsers, tagihan.idIuran))
+    }
 
     override suspend fun unggahBukti(id: Int, berkas: File): Pembayaran {
         val jenis = if (berkas.extension.equals("png", ignoreCase = true)) "image/png" else "image/jpeg"

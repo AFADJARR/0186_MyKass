@@ -7,19 +7,23 @@ import retrofit2.Response
 import java.io.IOException
 
 @Serializable
-private data class ErrorApi(val pesan: String? = null)
-
+private data class ErrorApi(
+    val message: String? = null,
+    val pesan: String? = null
+)
 private val jsonError = Json { ignoreUnknownKeys = true }
 
 private fun ambilPesan(isi: String?, kode: Int): String {
     val pesan = try {
-        isi?.let { jsonError.decodeFromString<ErrorApi>(it).pesan }
+        isi?.let {
+            val galat = jsonError.decodeFromString<ErrorApi>(it)
+            galat.message ?: galat.pesan
+        }
     } catch (e: Exception) {
         null
     }
     return pesan ?: "Terjadi kesalahan ($kode)"
 }
-
 suspend fun <T> panggilApi(blok: suspend () -> T): T {
     try {
         return blok()
