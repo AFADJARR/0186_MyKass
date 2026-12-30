@@ -58,4 +58,26 @@
     <string name="auth_daftar">Daftar</string>
     <string name="auth_ke_register">Belum punya akun? Daftar di sini</string>
     <string name="auth_ke_login">Sudah punya akun? Masuk di sini</string>
+
+    <!-- Beranda -->
+    <string name="beranda_halo">Halo, %1$s</string>
+    <string name="beranda_keluar">Keluar</string>
+    <string name="beranda_total_saldo">Total Saldo</string>
+    <string name="beranda_pemasukan">Pemasukan</string>
+    <string name="beranda_pengeluaran">Pengeluaran</string>
+    <string name="beranda_menu">Menu</string>
+    <string name="menu_anggota">Anggota</string>
+    <string name="menu_anggota_desk">Kelola data anggota kelas</string>
+    <string name="menu_iuran">Iuran</string>
+    <string name="menu_iuran_desk_bendahara">Buat dan kelola iuran</string>
+    <string name="menu_iuran_desk_anggota">Daftar iuran kelas</string>
+    <string name="menu_pembayaran">Pembayaran</string>
+    <string name="menu_pembayaran_desk">Verifikasi bukti dan catat tunai</string>
+    <string name="menu_kategori">Kategori Pengeluaran</string>
+    <string name="menu_kategori_desk">Kelola kategori pengeluaran</string>
+    <string name="menu_pengeluaran">Pengeluaran</string>
+    <string name="menu_pengeluaran_desk_bendahara">Catat pengeluaran kas</string>
+    <string name="menu_pengeluaran_desk_anggota">Lihat pengeluaran kas</string>
+    <string name="menu_tagihan">Tagihan Saya</string>
+    <string name="menu_tagihan_desk">Lihat tagihan dan unggah bukti bayar</string>
 </resources>

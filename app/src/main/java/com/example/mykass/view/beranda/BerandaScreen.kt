@@ -1,19 +1,30 @@
 package com.example.mykass.view.beranda
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -22,9 +33,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.mykass.R
 import com.example.mykass.modeldata.User
 import com.example.mykass.view.komponen.formatRupiah
 import com.example.mykass.viewmodel.PenyediaViewModel
@@ -38,99 +54,176 @@ fun BerandaScreen(
     modifier: Modifier = Modifier,
     viewModel: BerandaViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
+    // Dimuat ulang setiap kali Beranda tampil, supaya saldo selalu terbaru
     LaunchedEffect(Unit) { viewModel.muatRingkasan() }
 
+    val status = viewModel.status
+
     Scaffold(modifier = modifier.fillMaxSize()) { innerPadding ->
-        LazyColumn(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .padding(bottom = innerPadding.calculateBottomPadding())
+                .verticalScroll(rememberScrollState())
         ) {
-            item { Sapaan(pengguna = pengguna, onKeluar = viewModel::keluar) }
-            item { KartuSaldo(status = viewModel.status, onCobaLagi = viewModel::muatRingkasan) }
-            item {
+            KepalaBeranda(
+                pengguna = pengguna,
+                status = status,
+                onKeluar = viewModel::keluar,
+                onCobaLagi = viewModel::muatRingkasan
+            )
+
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                if (status is StatusRingkasan.Sukses) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        KartuArus(
+                            label = stringResource(R.string.beranda_pemasukan),
+                            nilai = formatRupiah(status.ringkasan.totalPemasukan.toLong()),
+                            ikon = Icons.Default.KeyboardArrowUp,
+                            warna = colorResource(R.color.mykass_hijau),
+                            modifier = Modifier.weight(1f)
+                        )
+                        KartuArus(
+                            label = stringResource(R.string.beranda_pengeluaran),
+                            nilai = formatRupiah(status.ringkasan.totalPengeluaran.toLong()),
+                            ikon = Icons.Default.KeyboardArrowDown,
+                            warna = colorResource(R.color.mykass_merah),
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
+
                 Text(
-                    text = "Menu",
+                    text = stringResource(R.string.beranda_menu),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
-            }
-            items(daftarMenu(pengguna?.peran ?: "Anggota")) { menu ->
-                KartuMenu(menu = menu, onKlik = onMenuKlik)
+                daftarMenu(pengguna?.peran ?: "Anggota").forEach { menu ->
+                    KartuMenu(menu = menu, onKlik = onMenuKlik)
+                }
             }
         }
     }
 }
 
 @Composable
-private fun Sapaan(pengguna: User?, onKeluar: () -> Unit) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column {
-            Text(
-                text = "Halo, ${pengguna?.nama ?: ""}",
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
-            )
-            Text(
-                text = pengguna?.peran ?: "",
-                style = MaterialTheme.typography.bodyMedium
-            )
-        }
-        TextButton(onClick = onKeluar) { Text("Keluar") }
-    }
-}
+private fun KepalaBeranda(
+    pengguna: User?,
+    status: StatusRingkasan,
+    onKeluar: () -> Unit,
+    onCobaLagi: () -> Unit
+) {
+    val emas = colorResource(R.color.mykass_emas)
+    val putih = colorResource(R.color.mykass_putih)
 
-@Composable
-private fun KartuSaldo(status: StatusRingkasan, onCobaLagi: () -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer
-        )
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(
+                colorResource(R.color.mykass_navy),
+                RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)
+            )
+            .statusBarsPadding()
+            .padding(start = 20.dp, end = 12.dp, top = 12.dp, bottom = 24.dp)
     ) {
-        Column(modifier = Modifier.padding(20.dp)) {
-            Text(text = "Saldo Kas", style = MaterialTheme.typography.labelLarge)
-            Spacer(Modifier.height(8.dp))
-            when (status) {
-                is StatusRingkasan.Memuat -> CircularProgressIndicator()
-                is StatusRingkasan.Sukses -> {
-                    val data = status.ringkasan
-                    Text(
-                        text = formatRupiah(data.saldo.toLong()),
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column {
+                Text(
+                    text = stringResource(R.string.beranda_halo, pengguna?.nama ?: ""),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = putih
+                )
+                Text(
+                    text = pengguna?.peran ?: "",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = emas
+                )
+            }
+            TextButton(onClick = onKeluar) {
+                Text(stringResource(R.string.beranda_keluar), color = emas)
+            }
+        }
+
+        Spacer(Modifier.height(16.dp))
+
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(end = 8.dp),
+            colors = CardDefaults.cardColors(containerColor = colorResource(R.color.mykass_biru))
+        ) {
+            Column(modifier = Modifier.padding(20.dp)) {
+                Text(
+                    text = stringResource(R.string.beranda_total_saldo),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = colorResource(R.color.mykass_lavender)
+                )
+                Spacer(Modifier.height(8.dp))
+                when (status) {
+                    is StatusRingkasan.Memuat -> CircularProgressIndicator(color = emas)
+                    is StatusRingkasan.Sukses -> Text(
+                        text = formatRupiah(status.ringkasan.saldo.toLong()),
                         style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        color = emas
                     )
-                    Spacer(Modifier.height(16.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Column {
-                            Text("Pemasukan", style = MaterialTheme.typography.labelMedium)
-                            Text(
-                                formatRupiah(data.totalPemasukan.toLong()),
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        }
-                        Column(horizontalAlignment = Alignment.End) {
-                            Text("Pengeluaran", style = MaterialTheme.typography.labelMedium)
-                            Text(
-                                formatRupiah(data.totalPengeluaran.toLong()),
-                                fontWeight = FontWeight.SemiBold
-                            )
+                    is StatusRingkasan.Gagal -> {
+                        Text(text = status.pesan, color = putih)
+                        TextButton(onClick = onCobaLagi) {
+                            Text(stringResource(R.string.aksi_coba_lagi), color = emas)
                         }
                     }
                 }
-                is StatusRingkasan.Gagal -> {
-                    Text(text = status.pesan, color = MaterialTheme.colorScheme.error)
-                    TextButton(onClick = onCobaLagi) { Text("Coba lagi") }
-                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KartuArus(
+    label: String,
+    nilai: String,
+    ikon: ImageVector,
+    warna: Color,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier,
+        colors = CardDefaults.cardColors(containerColor = colorResource(R.color.mykass_putih)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Row(
+            modifier = Modifier.padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(36.dp)
+                    .background(warna, CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(ikon, contentDescription = null, tint = colorResource(R.color.mykass_putih))
+            }
+            Spacer(Modifier.width(10.dp))
+            Column {
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = colorResource(R.color.mykass_teks_samar)
+                )
+                Text(
+                    text = nilai,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold
+                )
             }
         }
     }
@@ -140,18 +233,43 @@ private fun KartuSaldo(status: StatusRingkasan, onCobaLagi: () -> Unit) {
 private fun KartuMenu(menu: MenuBeranda, onKlik: (String) -> Unit) {
     Card(
         onClick = { onKlik(menu.route) },
-        enabled = menu.tersedia,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = colorResource(R.color.mykass_putih)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(
-                text = menu.judul,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
-            )
-            Text(
-                text = if (menu.tersedia) menu.deskripsi else "Segera hadir",
-                style = MaterialTheme.typography.bodySmall
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .background(colorResource(R.color.mykass_lavender), CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    menu.ikon,
+                    contentDescription = null,
+                    tint = colorResource(R.color.mykass_navy)
+                )
+            }
+            Spacer(Modifier.width(16.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(menu.judul),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Text(
+                    text = stringResource(menu.deskripsi),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colorResource(R.color.mykass_teks_samar)
+                )
+            }
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = colorResource(R.color.mykass_teks_samar)
             )
         }
     }

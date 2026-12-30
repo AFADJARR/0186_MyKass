@@ -1,3 +1,4 @@
+package com.example.mykass.ui.theme
 import android.app.Activity
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
