@@ -10,13 +10,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -34,10 +35,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.mykass.R
 import com.example.mykass.modeldata.Pembayaran
-import com.example.mykass.uiicontroller.route.DestinasiDetailPembayaran
 import com.example.mykass.view.komponen.AppBarMyKass
 import com.example.mykass.view.komponen.DialogKonfirmasiHapus
 import com.example.mykass.view.komponen.formatRupiah
@@ -70,22 +73,26 @@ fun DetailPembayaranScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        topBar = { AppBarMyKass(DestinasiDetailPembayaran.judul, onKembali) },
+        topBar = { AppBarMyKass(stringResource(R.string.pembayaran_judul_detail), onKembali) },
         snackbarHost = { SnackbarHost(snackbar) }
     ) { innerPadding ->
         val data = state.data
         when {
             state.memuat -> Box(
-                modifier = Modifier.fillMaxSize().padding(innerPadding),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
                 contentAlignment = Alignment.Center
             ) { CircularProgressIndicator() }
 
             data == null -> Column(modifier = Modifier.padding(innerPadding).padding(16.dp)) {
                 Text(
-                    text = state.galat ?: "Data tidak ditemukan",
+                    text = state.galat ?: stringResource(R.string.pembayaran_data_kosong),
                     color = MaterialTheme.colorScheme.error
                 )
-                TextButton(onClick = viewModel::muat) { Text("Coba lagi") }
+                TextButton(onClick = viewModel::muat) {
+                    Text(stringResource(R.string.aksi_coba_lagi))
+                }
             }
 
             else -> Column(
@@ -98,19 +105,26 @@ fun DetailPembayaranScreen(
                 InfoPembayaran(data)
                 Spacer(Modifier.height(16.dp))
 
-                Text("Bukti pembayaran", style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.pembayaran_bukti_judul),
+                    style = MaterialTheme.typography.titleSmall
+                )
                 Spacer(Modifier.height(8.dp))
                 if (state.gambar != null) {
                     Image(
                         bitmap = state.gambar,
-                        contentDescription = "Bukti pembayaran",
+                        contentDescription = stringResource(R.string.pembayaran_bukti_judul),
                         contentScale = ContentScale.Fit,
-                        modifier = Modifier.fillMaxWidth().heightIn(max = 360.dp)
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = 360.dp)
                     )
                 } else {
                     Text(
-                        text = if (data.bukti.isNullOrBlank()) "Belum ada bukti"
-                        else "Bukti tidak dapat ditampilkan",
+                        text = stringResource(
+                            if (data.bukti.isNullOrBlank()) R.string.pembayaran_bukti_belum
+                            else R.string.pembayaran_bukti_gagal
+                        ),
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }
@@ -125,42 +139,49 @@ fun DetailPembayaranScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Button(
                                 onClick = { viewModel.verifikasi(true) },
-                                modifier = Modifier.weight(1f)
-                            ) { Text("Terima") }
+                                shape = MaterialTheme.shapes.medium,
+                                modifier = Modifier.weight(1f).height(48.dp)
+                            ) { Text(stringResource(R.string.aksi_terima)) }
                             OutlinedButton(
                                 onClick = { viewModel.verifikasi(false) },
-                                modifier = Modifier.weight(1f)
-                            ) { Text("Tolak") }
+                                shape = MaterialTheme.shapes.medium,
+                                modifier = Modifier.weight(1f).height(48.dp)
+                            ) { Text(stringResource(R.string.aksi_tolak)) }
                         }
                     }
                     if (data.status == "belum") {
                         Button(
                             onClick = viewModel::catatTunai,
-                            modifier = Modifier.fillMaxWidth()
-                        ) { Text("Catat bayar tunai") }
+                            shape = MaterialTheme.shapes.medium,
+                            modifier = Modifier.fillMaxWidth().height(48.dp)
+                        ) { Text(stringResource(R.string.pembayaran_aksi_tunai)) }
                     }
                     if (data.status != "lunas") {
                         TextButton(
                             onClick = { konfirmasiHapus = true },
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text("Hapus tagihan", color = MaterialTheme.colorScheme.error)
+                            Text(
+                                stringResource(R.string.pembayaran_aksi_hapus),
+                                color = MaterialTheme.colorScheme.error
+                            )
                         }
                     }
                 } else {
                     when (data.status) {
                         "belum" -> Button(
                             onClick = { pemilihGambar.launch("image/*") },
-                            modifier = Modifier.fillMaxWidth()
-                        ) { Text("Pilih dan unggah bukti") }
+                            shape = MaterialTheme.shapes.medium,
+                            modifier = Modifier.fillMaxWidth().height(52.dp)
+                        ) { Text(stringResource(R.string.pembayaran_aksi_unggah)) }
 
                         "menunggu" -> Text(
-                            "Bukti sedang menunggu verifikasi Bendahara.",
+                            stringResource(R.string.pembayaran_info_menunggu),
                             style = MaterialTheme.typography.bodyMedium
                         )
 
                         "lunas" -> Text(
-                            "Pembayaran sudah lunas. Terima kasih!",
+                            stringResource(R.string.pembayaran_info_lunas),
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
@@ -171,7 +192,7 @@ fun DetailPembayaranScreen(
 
     if (konfirmasiHapus) {
         DialogKonfirmasiHapus(
-            pesan = "Tagihan ini akan dihapus.",
+            pesan = stringResource(R.string.pembayaran_hapus_pesan),
             onYa = {
                 konfirmasiHapus = false
                 viewModel.hapus(onBerhasil = onKembali)
@@ -183,14 +204,34 @@ fun DetailPembayaranScreen(
 
 @Composable
 private fun InfoPembayaran(data: Pembayaran) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Baris("Anggota", data.namaAnggota)
-            Baris("Iuran", data.namaIuran)
-            Baris("Nominal", formatRupiah(data.nominal.toLong()))
-            Baris("Jatuh tempo", data.jatuhTempo)
-            Baris("Status", teksStatusBayar(data.status))
-            if (!data.tanggalBayar.isNullOrBlank()) Baris("Tanggal bayar", data.tanggalBayar)
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = colorResource(R.color.mykass_putih)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Baris(stringResource(R.string.pembayaran_label_anggota), data.namaAnggota)
+            Baris(stringResource(R.string.pembayaran_label_iuran), data.namaIuran)
+            Baris(stringResource(R.string.pembayaran_label_nominal), formatRupiah(data.nominal.toLong()))
+            Baris(stringResource(R.string.pembayaran_label_tempo), data.jatuhTempo)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    stringResource(R.string.pembayaran_label_status),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colorResource(R.color.mykass_teks_samar)
+                )
+                LabelStatusBayar(data.status)
+            }
+            if (!data.tanggalBayar.isNullOrBlank()) {
+                Baris(stringResource(R.string.pembayaran_label_tanggal_bayar), data.tanggalBayar)
+            }
         }
     }
 }
@@ -198,7 +239,11 @@ private fun InfoPembayaran(data: Pembayaran) {
 @Composable
 private fun Baris(label: String, nilai: String) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(label, style = MaterialTheme.typography.bodyMedium)
+        Text(
+            label,
+            style = MaterialTheme.typography.bodyMedium,
+            color = colorResource(R.color.mykass_teks_samar)
+        )
         Text(nilai, style = MaterialTheme.typography.bodyMedium)
     }
 }
