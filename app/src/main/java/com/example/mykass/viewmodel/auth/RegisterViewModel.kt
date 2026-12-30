@@ -43,8 +43,9 @@ class RegisterViewModel(private val repositoryAuth: RepositoryAuth) : ViewModel(
         uiState.nama.isBlank() || uiState.email.isBlank() ||
                 uiState.password.isBlank() || uiState.konfirmasi.isBlank() ->
             "Semua kolom wajib diisi"
-        !uiState.email.contains("@") -> "Format email tidak valid"
-        uiState.password.length < 6 -> "Kata sandi minimal 6 karakter"
+        !android.util.Patterns.EMAIL_ADDRESS.matcher(uiState.email.trim()).matches() ->
+            "Format email tidak valid"
+        uiState.password.length < 8 -> "Kata sandi minimal 8 karakter"
         uiState.password != uiState.konfirmasi -> "Konfirmasi kata sandi tidak sama"
         else -> null
     }

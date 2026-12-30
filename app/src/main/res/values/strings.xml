@@ -54,7 +54,6 @@
     <string name="auth_label_nama">Nama lengkap</string>
     <string name="auth_label_email">Email</string>
     <string name="auth_label_kata_sandi">Kata sandi</string>
-    <string name="auth_label_kata_sandi_min">Kata sandi (min. 6 karakter)</string>
     <string name="auth_label_konfirmasi">Konfirmasi kata sandi</string>
     <string name="auth_tampilkan">Tampilkan</string>
     <string name="auth_sembunyikan">Sembunyikan</string>
@@ -158,7 +157,6 @@
     <string name="anggota_cari_petunjuk">Cari nama atau email</string>
     <string name="anggota_kosong">Belum ada anggota</string>
     <string name="anggota_tidak_ditemukan">Anggota tidak ditemukan</string>
-    <string name="anggota_label_kata_sandi_awal">Kata sandi awal (min. 6 karakter)</string>
     <string name="anggota_riwayat">Riwayat Tagihan</string>
     <string name="anggota_hapus_pesan">Anggota \"%1$s\" akan dihapus.</string>
 
@@ -176,4 +174,9 @@
     <string name="iuran_jatuh_tempo">Jatuh tempo: %1$s</string>
     <string name="iuran_status_bendahara">Status Pembayaran (%1$d dari %2$d lunas)</string>
     <string name="iuran_tagihan_saya">Tagihan Saya</string>
+
+    <string name="auth_label_kata_sandi_min">Kata sandi (min. 8 karakter)</string>
+    <string name="anggota_label_kata_sandi_awal">Kata sandi awal (min. 8 karakter)</string>
+    <string name="anggota_label_peran">Peran</string>
+    <string name="anggota_label_reset_sandi">Reset kata sandi (kosongkan jika tidak diubah)</string>
 </resources>
