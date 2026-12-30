@@ -140,6 +140,16 @@ private fun KartuIuran(iuran: Iuran, onKlik: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
                 color = colorResource(R.color.mykass_teks_samar)
             )
+            Text(
+                text = stringResource(
+                    R.string.iuran_progres,
+                    iuran.jumlahLunas,
+                    iuran.totalTagihan
+                ),
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.Medium,
+                color = colorResource(R.color.mykass_hijau)
+            )
         }
     }
 }

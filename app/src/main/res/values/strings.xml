@@ -12,6 +12,8 @@
     <string name="aksi_keluar">Keluar</string>
     <string name="cari_desc">Cari</string>
     <string name="cari_desc_hapus">Hapus pencarian</string>
+    <string name="iuran_hapus_pesan">Iuran \"%1$s\" akan dihapus beserta SEMUA pembayarannya, termasuk yang sudah lunas. Saldo kas akan berkurang sesuai pembayaran yang terhapus. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="iuran_progres">%1$d dari %2$d tagihan lunas</string>
 
     <string name="peran_bendahara">Bendahara</string>
     <string name="peran_anggota">Anggota</string>
@@ -167,5 +169,4 @@
     <string name="iuran_jatuh_tempo">Jatuh tempo: %1$s</string>
     <string name="iuran_status_bendahara">Status Pembayaran (%1$d dari %2$d lunas)</string>
     <string name="iuran_tagihan_saya">Tagihan Saya</string>
-    <string name="iuran_hapus_pesan">Iuran \"%1$s\" beserta tagihannya akan dihapus.</string>
 </resources>

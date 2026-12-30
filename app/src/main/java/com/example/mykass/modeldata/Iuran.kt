@@ -9,5 +9,7 @@ data class Iuran(
     val nama: String = "",
     val nominal: Int = 0,
     @SerialName("jatuh_tempo") val jatuhTempo: String = "",
-    @SerialName("created_by") val createdBy: Int = 0
+    @SerialName("created_by") val createdBy: Int = 0,
+    @SerialName("jumlah_lunas") val jumlahLunas: Int = 0,
+    @SerialName("total_tagihan") val totalTagihan: Int = 0
 )
