@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -25,10 +26,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.mykass.R
 import com.example.mykass.modeldata.User
-import com.example.mykass.uiicontroller.route.DestinasiAnggota
 import com.example.mykass.view.komponen.AppBarMyKass
 import com.example.mykass.view.komponen.KotakCari
 import com.example.mykass.viewmodel.PenyediaViewModel
@@ -47,10 +51,13 @@ fun HomeAnggotaScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        topBar = { AppBarMyKass(DestinasiAnggota.judul, onKembali) },
+        topBar = { AppBarMyKass(stringResource(R.string.anggota_judul), onKembali) },
         floatingActionButton = {
             FloatingActionButton(onClick = onTambah) {
-                Icon(Icons.Default.Add, contentDescription = "Tambah anggota")
+                Icon(
+                    Icons.Default.Add,
+                    contentDescription = stringResource(R.string.anggota_desc_tambah)
+                )
             }
         }
     ) { innerPadding ->
@@ -60,10 +67,11 @@ fun HomeAnggotaScreen(
                 .padding(innerPadding)
                 .padding(horizontal = 16.dp)
         ) {
+            Spacer(Modifier.height(12.dp))
             KotakCari(
                 nilai = viewModel.kataCari,
                 onUbah = viewModel::ubahKataCari,
-                petunjuk = "Cari nama atau email"
+                petunjuk = stringResource(R.string.anggota_cari_petunjuk)
             )
             Spacer(Modifier.height(12.dp))
 
@@ -75,14 +83,18 @@ fun HomeAnggotaScreen(
 
                 is StatusAnggota.Gagal -> Column {
                     Text(text = status.pesan, color = MaterialTheme.colorScheme.error)
-                    TextButton(onClick = viewModel::muat) { Text("Coba lagi") }
+                    TextButton(onClick = viewModel::muat) {
+                        Text(stringResource(R.string.aksi_coba_lagi))
+                    }
                 }
 
                 is StatusAnggota.Sukses -> {
                     if (status.daftar.isEmpty()) {
                         Text(
-                            text = if (viewModel.kataCari.isBlank()) "Belum ada anggota"
-                            else "Anggota tidak ditemukan",
+                            text = stringResource(
+                                if (viewModel.kataCari.isBlank()) R.string.anggota_kosong
+                                else R.string.anggota_tidak_ditemukan
+                            ),
                             style = MaterialTheme.typography.bodyMedium
                         )
                     } else {
@@ -103,10 +115,23 @@ fun HomeAnggotaScreen(
 
 @Composable
 private fun KartuAnggota(anggota: User, onKlik: () -> Unit) {
-    Card(onClick = onKlik, modifier = Modifier.fillMaxWidth()) {
+    Card(
+        onClick = onKlik,
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = colorResource(R.color.mykass_putih)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text(text = anggota.nama, style = MaterialTheme.typography.titleMedium)
-            Text(text = anggota.email, style = MaterialTheme.typography.bodySmall)
+            Text(
+                text = anggota.nama,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold
+            )
+            Text(
+                text = anggota.email,
+                style = MaterialTheme.typography.bodySmall,
+                color = colorResource(R.color.mykass_teks_samar)
+            )
         }
     }
 }

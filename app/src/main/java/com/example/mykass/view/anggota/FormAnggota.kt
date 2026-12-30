@@ -16,9 +16,11 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.example.mykass.R
 
 @Composable
 fun FormAnggota(
@@ -42,7 +44,7 @@ fun FormAnggota(
         OutlinedTextField(
             value = nama,
             onValueChange = onNamaChange,
-            label = { Text("Nama lengkap") },
+            label = { Text(stringResource(R.string.auth_label_nama)) },
             singleLine = true,
             enabled = !sedangMenyimpan,
             modifier = Modifier.fillMaxWidth()
@@ -51,7 +53,7 @@ fun FormAnggota(
         OutlinedTextField(
             value = email,
             onValueChange = onEmailChange,
-            label = { Text("Email") },
+            label = { Text(stringResource(R.string.auth_label_email)) },
             singleLine = true,
             enabled = !sedangMenyimpan,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
@@ -62,7 +64,7 @@ fun FormAnggota(
             OutlinedTextField(
                 value = password,
                 onValueChange = onPasswordChange,
-                label = { Text("Kata sandi awal (min. 6 karakter)") },
+                label = { Text(stringResource(R.string.anggota_label_kata_sandi_awal)) },
                 singleLine = true,
                 enabled = !sedangMenyimpan,
                 visualTransformation = PasswordVisualTransformation(),
@@ -78,7 +80,10 @@ fun FormAnggota(
         Button(
             onClick = onSimpan,
             enabled = !sedangMenyimpan,
-            modifier = Modifier.fillMaxWidth()
+            shape = MaterialTheme.shapes.medium,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp)
         ) {
             if (sedangMenyimpan) {
                 CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
