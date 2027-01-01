@@ -37,8 +37,8 @@ class EntryIuranViewModel(
     }
 
     private fun validasi(): String? {
-        if (uiState.nama.isBlank() || uiState.nominal.isBlank() || uiState.jatuhTempo.isBlank()) {
-            return "Semua kolom wajib diisi"
+        if (uiState.nama.isBlank() || uiState.nominal.isBlank()) {
+            return "Nama dan nominal wajib diisi"
         }
         val nominal = uiState.nominal.toIntOrNull()
         if (nominal == null || nominal <= 0) return "Nominal harus lebih dari 0"
@@ -58,7 +58,7 @@ class EntryIuranViewModel(
                     Iuran(
                         nama = uiState.nama.trim(),
                         nominal = uiState.nominal.toInt(),
-                        jatuhTempo = uiState.jatuhTempo
+                        jatuhTempo = uiState.jatuhTempo.ifBlank { null }
                     )
                 )
                 onBerhasil()

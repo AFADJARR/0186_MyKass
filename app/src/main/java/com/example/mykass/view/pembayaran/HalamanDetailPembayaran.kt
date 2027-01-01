@@ -216,7 +216,7 @@ private fun InfoPembayaran(data: Pembayaran) {
             Baris(stringResource(R.string.pembayaran_label_anggota), data.namaAnggota)
             Baris(stringResource(R.string.pembayaran_label_iuran), data.namaIuran)
             Baris(stringResource(R.string.pembayaran_label_nominal), formatRupiah(data.nominal.toLong()))
-            Baris(stringResource(R.string.pembayaran_label_tempo), data.jatuhTempo)
+            Baris(stringResource(R.string.pembayaran_label_tempo), data.jatuhTempo ?: stringResource(R.string.tempo_kosong))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,

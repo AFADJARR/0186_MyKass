@@ -120,10 +120,9 @@ fun DetailIuranScreen(
                                     style = MaterialTheme.typography.titleMedium
                                 )
                                 Text(
-                                    text = stringResource(
-                                        R.string.iuran_jatuh_tempo,
-                                        state.iuran.jatuhTempo
-                                    ),
+                                    text = state.iuran.jatuhTempo
+                                        ?.let { stringResource(R.string.iuran_jatuh_tempo, it) }
+                                        ?: stringResource(R.string.iuran_tanpa_tempo),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = colorResource(R.color.mykass_teks_samar)
                                 )

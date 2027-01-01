@@ -14,6 +14,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -66,6 +67,14 @@ fun FormIuran(
             onPilih = onJatuhTempoChange,
             enabled = !sedangMenyimpan
         )
+        if (jatuhTempo.isNotBlank()) {
+            TextButton(
+                onClick = { onJatuhTempoChange("") },
+                enabled = !sedangMenyimpan
+            ) {
+                Text(stringResource(R.string.iuran_hapus_tanggal))
+            }
+        }
         pesanError?.let {
             Spacer(Modifier.height(12.dp))
             Text(text = it, color = MaterialTheme.colorScheme.error)

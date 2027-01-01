@@ -136,7 +136,8 @@ private fun KartuIuran(iuran: Iuran, onKlik: () -> Unit) {
                 style = MaterialTheme.typography.bodyMedium
             )
             Text(
-                text = stringResource(R.string.iuran_jatuh_tempo, iuran.jatuhTempo),
+                text = iuran.jatuhTempo?.let { stringResource(R.string.iuran_jatuh_tempo, it) }
+                    ?: stringResource(R.string.iuran_tanpa_tempo),
                 style = MaterialTheme.typography.bodySmall,
                 color = colorResource(R.color.mykass_teks_samar)
             )

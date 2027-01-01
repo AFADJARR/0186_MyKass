@@ -37,7 +37,7 @@ class EditIuranViewModel(
                 uiState = uiState.copy(
                     nama = iuran.nama,
                     nominal = iuran.nominal.toString(),
-                    jatuhTempo = iuran.jatuhTempo,
+                    jatuhTempo = iuran.jatuhTempo ?: "",
                     sedangMemuat = false
                 )
             } catch (e: Exception) {
@@ -64,8 +64,8 @@ class EditIuranViewModel(
     fun simpan(onBerhasil: () -> Unit) {
         val nominal = uiState.nominal.toIntOrNull()
         when {
-            uiState.nama.isBlank() || uiState.nominal.isBlank() || uiState.jatuhTempo.isBlank() -> {
-                uiState = uiState.copy(pesanError = "Semua kolom wajib diisi")
+            uiState.nama.isBlank() || uiState.nominal.isBlank() -> {
+                uiState = uiState.copy(pesanError = "Nama dan nominal wajib diisi")
                 return
             }
             nominal == null || nominal <= 0 -> {
@@ -82,7 +82,7 @@ class EditIuranViewModel(
                         idIuran = idIuran,
                         nama = uiState.nama.trim(),
                         nominal = nominal!!,
-                        jatuhTempo = uiState.jatuhTempo
+                        jatuhTempo = uiState.jatuhTempo.ifBlank { null }
                     )
                 )
                 onBerhasil()

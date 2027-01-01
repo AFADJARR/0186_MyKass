@@ -202,7 +202,7 @@ private fun KartuPembayaran(
                 text = stringResource(
                     R.string.pembayaran_nominal_tempo,
                     formatRupiah(data.nominal.toLong()),
-                    data.jatuhTempo
+                    data.jatuhTempo ?: stringResource(R.string.tempo_kosong)
                 ),
                 style = MaterialTheme.typography.bodySmall,
                 color = colorResource(R.color.mykass_teks_samar)
