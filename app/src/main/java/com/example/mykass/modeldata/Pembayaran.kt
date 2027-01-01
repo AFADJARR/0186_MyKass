@@ -14,7 +14,7 @@ data class Pembayaran(
     @SerialName("nama_anggota") val namaAnggota: String = "",
     @SerialName("nama_iuran") val namaIuran: String = "",
     val nominal: Int = 0,
-    @SerialName("jatuh_tempo") val jatuhTempo: String = ""
+    @SerialName("jatuh_tempo") val jatuhTempo: String? = null
 )
 
 @Serializable
