@@ -143,7 +143,6 @@
     <!-- Umum tambahan -->
     <string name="data_tidak_tersedia">Data tidak tersedia</string>
     <string name="tagihan_kosong">Belum ada tagihan</string>
-    <string name="label_jatuh_tempo">Jatuh tempo</string>
     <string name="aksi_pilih">Pilih</string>
     <string name="tanggal_format">yyyy-MM-dd</string>
     <string name="tanggal_desc_pilih">Pilih tanggal</string>
@@ -185,4 +184,9 @@
     <string name="profil_email">Email</string>
     <string name="profil_peran">Peran</string>
     <string name="profil_keluar">Keluar</string>
+
+    <string name="label_jatuh_tempo">Jatuh tempo (opsional)</string>
+    <string name="iuran_tanpa_tempo">Tanpa jatuh tempo</string>
+    <string name="iuran_hapus_tanggal">Hapus tanggal</string>
+    <string name="tempo_kosong">-</string>
 </resources>
