@@ -9,7 +9,7 @@ Aplikasi Android Pengelolaan Kas Kelas: Iuran, Pembayaran, Pengeluaran, dan Sald
 | Platform | Android (Kotlin, Jetpack Compose), minSdk 26 (Android 8.0) |
 | Repositori aplikasi | `0186_MyKass` (repositori ini) |
 | Repositori API | `0186_API_MyKass` (Node.js + Express + MySQL), README API berisi daftar endpoint lengkap |
-| Dokumen acuan | SRS MyKass (`docs/MyKass_SRS_0186.pdf`) |
+| Dokumen acuan | SRS MyKass (Software Requirements Specification, dokumen perancangan proyek) |
 | Status | Seluruh fitur utama dan pengujian akhir selesai |
 
 ## Daftar Isi
@@ -29,6 +29,7 @@ Aplikasi Android Pengelolaan Kas Kelas: Iuran, Pembayaran, Pengeluaran, dan Sald
 13. [Progress Mingguan](#13-progress-mingguan)
 14. [Rencana Pengerjaan](#14-rencana-pengerjaan)
 15. [Pengujian](#15-pengujian)
+16. [Catatan Deviasi terhadap SRS](#16-catatan-deviasi-terhadap-srs)
 
 ## 1. Ringkasan
 
@@ -206,9 +207,6 @@ Struktur folder aplikasi (MVVM, mengikuti pola praktikum):
 │   ├── MyKassApplication.kt    # Pemegang ContainerApp
 │   └── MainActivity.kt
 ├── app/src/main/res/values/    # strings.xml, colors.xml
-├── docs/
-│   ├── MyKass_SRS_0186.pdf
-│   └── diagram/                # Use Case, Activity Diagram, ERD
 └── README.md
 ```
 
@@ -218,7 +216,7 @@ Backend berada di repositori terpisah `0186_API_MyKass`.
 
 Kebutuhan: Android Studio (dengan emulator), Node.js (LTS), XAMPP (MySQL), dan Git.
 
-1. Siapkan dan jalankan API dari repositori `0186_API_MyKass`: nyalakan MySQL di XAMPP, impor `database/mykass.sql`, isi `.env`, jalankan `npm install`, `npm run seed`, lalu `npm run dev`. Pastikan `http://localhost:3000/api/ping` menjawab `{"status":"ok","database":"terhubung"}`.
+1. Siapkan dan jalankan API dari repositori `0186_API_MyKass`: nyalakan MySQL di XAMPP, buat database `mykass` dan jalankan perintah SQL pada bagian Cara Menjalankan di README API, isi `.env`, jalankan `npm install`, `npm run seed`, lalu `npm run dev`. Pastikan `http://localhost:3000/api/ping` menjawab `{"status":"ok","database":"terhubung"}`.
 2. Buka proyek aplikasi ini di Android Studio, tunggu Gradle sync selesai.
 3. Jalankan di emulator (**Run**). Alamat API di aplikasi: `http://10.0.2.2:3000/api/`, yaitu alamat komputer dari sudut pandang emulator. Untuk perangkat fisik, ubah `baseUrl` di `ContainerApp.kt` menjadi alamat IP komputer di jaringan yang sama.
 
